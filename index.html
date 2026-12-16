@@ -1042,6 +1042,111 @@ dialog#cardDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14,5
   .tc-actions{justify-content:center}
   .tc-side h2{font-size:24px}
 }
+
+/* ===================== 手書きプロフ ===================== */
+.pf-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pf-btns .pf-card-btn{margin-top:0}
+dialog#hwDlg{border:0;padding:0;background:transparent;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;overflow:hidden;color:#26262B}
+dialog#hwDlg::backdrop{background:radial-gradient(ellipse at 50% 30%,rgba(40,52,70,.9),rgba(4,8,14,.97));backdrop-filter:blur(6px)}
+.hw-scroll{height:100%;overflow:auto;padding:40px 16px 90px;overscroll-behavior:contain}
+.hw-bar{position:fixed;z-index:3;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:8px;align-items:center;
+  background:rgba(5,10,18,.86);border:1px solid var(--line-strong);border-radius:14px;padding:6px;backdrop-filter:blur(10px);color:var(--ink)}
+.hw-bar button{white-space:nowrap;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:rgba(110,200,255,.06);color:var(--ink);font-weight:700;min-height:42px;padding:0 14px}
+.hw-bar button:hover:not(:disabled){border-color:var(--sky)}
+.hw-bar button:disabled{opacity:.35}
+.hw-bar h2{margin:0 8px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;max-width:40vw;overflow:hidden;text-overflow:ellipsis}
+#hwDlg .pf-close{position:fixed}
+/* 紙 */
+.hw-paper{position:relative;width:min(760px,100%);margin:0 auto;padding:44px 48px 40px;border-radius:6px;color:var(--hw-ink);
+  background:
+    linear-gradient(90deg,transparent 46px,rgba(214,92,104,.35) 46px,rgba(214,92,104,.35) 48px,transparent 48px),
+    linear-gradient(rgba(94,140,190,.13) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg,rgba(94,140,190,.13) 1px,transparent 1px) 0 0/22px 22px,
+    #FBF8F0;
+  box-shadow:0 2px 0 #E7E0CF,0 30px 60px rgba(0,0,0,.5);transform:rotate(-.4deg)}
+.hw-paper::before{content:"";position:absolute;left:14px;top:60px;bottom:60px;width:14px;
+  background:radial-gradient(circle at 7px 7px,#2A3446 5px,transparent 5.5px) 0 0/14px 64px}
+.hw-l{display:block;font-family:"M PLUS 1",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:#8A8577}
+.hw-none{font-family:"M PLUS 1",sans-serif;color:#B7B1A3;font-size:14px}
+.hw{font-family:var(--hw-font),"Klee One","Yomogi",cursive;font-weight:var(--hw-wt);font-size:calc(22px * var(--hw-size));line-height:1.55;
+  color:var(--hw-ink);opacity:var(--hw-alpha);-webkit-text-stroke:var(--hw-stroke) var(--hw-ink);display:inline;transform:none}
+.hw-c{display:inline-block;transform:translateY(var(--y)) rotate(var(--r)) scale(var(--s)) skewX(var(--hw-slant));margin-right:var(--g)}
+.hw-sp{display:inline-block;width:.35em}
+.hw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.hw-title{display:grid;gap:4px}
+.hw-print{font-family:"Oxanium","M PLUS 1",sans-serif;font-weight:700;letter-spacing:.3em;font-size:30px;color:#2A3446}
+.hw-no{font-family:"Oxanium",sans-serif;font-size:13px;font-weight:700;letter-spacing:.2em;color:#8A8577}
+.hw-photo{position:relative;flex:none;width:150px;padding:10px 10px 30px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.2);transform:rotate(var(--t));margin-right:4px}
+.hw-photo .pic{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:0;overflow:hidden;background:linear-gradient(160deg,#DCE7F2,#B9CBDD)}
+.hw-photo .pic img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hw-photo .initial{font-size:56px;color:#5C7896;text-shadow:none}
+.hw-tape{position:absolute;left:50%;top:-12px;width:84px;height:26px;transform:translateX(-50%) rotate(-4deg);
+  background:repeating-linear-gradient(45deg,rgba(255,214,120,.75) 0 6px,rgba(255,230,160,.75) 6px 12px);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.hw-head{flex:1;min-width:0}
+.hw-top{padding-bottom:12px;border-bottom:2px dashed rgba(42,52,70,.25)}
+.hw-name{margin-top:18px}
+.hw-v{display:block;min-height:1.6em}
+.hw-v.big .hw{font-size:calc(40px * var(--hw-size))}
+.hw-v.small .hw{font-size:calc(17px * var(--hw-size))}
+.hw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;margin-top:18px}
+.hw-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hw-f{min-width:0;padding-bottom:6px;border-bottom:1.5px dotted rgba(42,52,70,.3)}
+.hw-hito{margin-top:18px}
+.hw-hito .hw{font-size:calc(24px * var(--hw-size))}
+.hw-intro{margin-top:24px;padding:16px 18px 18px;border:2px solid rgba(42,52,70,.22);border-radius:14px;background:rgba(255,255,255,.55)}
+.hw-lines{margin-top:6px;min-height:8em;
+  background:repeating-linear-gradient(transparent 0,transparent calc(2.2em - 1px),rgba(42,52,70,.2) calc(2.2em - 1px),rgba(42,52,70,.2) 2.2em);
+  font-size:calc(20px * var(--hw-size));line-height:2.2em}
+.hw-lines .hw.para{font-size:1em;line-height:2.2em}
+.hw-sign{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:22px}
+.hw-sign .hw.sig{display:inline-block;font-size:calc(30px * var(--hw-size));transform:rotate(-4deg)}
+.hw-doodle{width:110px;color:var(--hw-ink);opacity:.75}
+.hw-doodle svg{display:block;width:100%}
+@media (max-width:620px){
+  .hw-scroll{padding:56px 8px 90px}
+  .hw-paper{padding:28px 18px 28px 34px;transform:none}
+  .hw-paper::before{left:8px;width:12px}
+  .hw-paper{background:
+    linear-gradient(90deg,transparent 28px,rgba(214,92,104,.35) 28px,rgba(214,92,104,.35) 30px,transparent 30px),
+    linear-gradient(rgba(94,140,190,.13) 1px,transparent 1px) 0 0/20px 20px,
+    linear-gradient(90deg,rgba(94,140,190,.13) 1px,transparent 1px) 0 0/20px 20px,#FBF8F0}
+  .hw-print{font-size:20px;letter-spacing:.18em;white-space:nowrap}
+  .hw-photo{width:104px;padding:7px 7px 20px}
+  .hw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+  .hw-grid.two{grid-template-columns:1fr}
+  .hw-v.big .hw{font-size:calc(32px * var(--hw-size))}
+}
+
+/* ===================== 期の集合ポスター ===================== */
+.gp-poster{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:8px}
+.gp-poster svg{width:20px;height:20px}
+dialog#posterDlg{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0;overflow:auto;color:var(--ink)}
+dialog#posterDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14,53,96,.85),rgba(2,6,12,.96));backdrop-filter:blur(6px)}
+#posterDlg .pf-close{position:fixed}
+.ps-wrap{min-height:100%;display:grid;grid-template-columns:auto minmax(0,340px);gap:44px;align-items:center;justify-content:center;padding:28px 24px}
+.ps-stage{position:relative;width:min(560px,calc((100vh - 56px) * .7068),90vw);aspect-ratio:1080/1528;border-radius:6px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.ps-stage canvas{display:block;width:100%;height:100%}
+.ps-stage.loading canvas{opacity:.35;transition:opacity .2s}
+.ps-stage.loading::after{content:"描いています…";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;letter-spacing:.1em}
+.ps-side{display:grid;gap:12px;align-content:center}
+.ps-kicker{margin:0;font-family:var(--num);font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--sky-deep)}
+.ps-side h2{margin:0;font-size:30px;font-weight:800;line-height:1.25}
+.ps-sub{margin:-4px 0 0;color:var(--muted);font-size:14px}
+.ps-tpl-h{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
+.ps-tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ps-tpl button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:rgba(110,200,255,.05);color:var(--ink);font-weight:700;min-height:48px;padding:4px 6px;display:grid;place-items:center;line-height:1.2}
+.ps-tpl button small{font-size:10px;font-weight:700;color:var(--volt)}
+.ps-tpl button:hover{border-color:var(--sky)}
+.ps-tpl button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--on-sky)}
+.ps-tpl button[aria-pressed="true"] small{color:var(--on-sky)}
+.ps-hint{margin:0;font-size:12px;color:var(--muted)}
+@media (max-width:820px){
+  .ps-wrap{grid-template-columns:1fr;gap:16px;justify-items:center;padding:56px 14px calc(24px + env(safe-area-inset-bottom,0px));align-content:start}
+  .ps-stage{width:min(92vw,560px)}
+  .ps-side{width:100%;max-width:560px}
+  .gp-poster{margin-left:0;width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -1175,7 +1280,10 @@ dialog#cardDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14,5
         <p class="d-no" id="dNo"></p>
         <h2 class="fit" id="dName" tabindex="-1" autofocus></h2>
         <div class="read" id="dRead"></div>
-        <button class="pf-card-btn" type="button" id="cardBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m12 7 1.4 2.9 3.1.4-2.3 2.1.6 3.1L12 14l-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/></svg>トレカを見る</button>
+        <div class="pf-btns">
+  <button class="pf-card-btn" type="button" id="cardBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m12 7 1.4 2.9 3.1.4-2.3 2.1.6 3.1L12 14l-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/></svg>トレカを見る</button>
+          <button class="pf-card-btn" type="button" id="hwBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>手書きプロフを見る</button>
+        </div>
       </div>
       <p class="pf-quote" id="dHito" hidden></p>
       <section class="pf-sec"><h3>プロフィール</h3><dl class="pf-facts" id="dFacts"></dl></section>
@@ -1189,6 +1297,33 @@ dialog#cardDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14,5
         <button id="prev" type="button"></button>
         <button id="next" type="button"></button>
       </nav>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="hwDlg" aria-labelledby="hwTitle">
+  <button class="pf-close" id="hwClose" type="button" aria-label="手書きプロフを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="hw-scroll" id="hwScroll"><article class="hw-paper" id="hwPaper"></article></div>
+  <div class="hw-bar"><button type="button" id="hwPrev">← 前</button><h2 id="hwTitle"></h2><button type="button" id="hwNext">次 →</button></div>
+</dialog>
+
+<dialog id="posterDlg" aria-labelledby="psTitle">
+  <button class="pf-close" id="psClose" type="button" aria-label="ポスターを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="ps-wrap">
+    <div class="ps-stage" id="psStage"><canvas id="psCanvas" width="1080" height="1528" role="img" aria-label="期の集合ポスター"></canvas></div>
+    <div class="ps-side">
+      <p class="ps-kicker">GROUP POSTER</p>
+      <h2 id="psTitle"></h2>
+      <p class="ps-sub" id="psSub"></p>
+      <p class="ps-tpl-h">テンプレ</p>
+      <div class="ps-tpl" id="psTpl"></div>
+      <div class="tc-actions">
+        <button class="btn-primary big" type="button" id="psSave">画像を保存</button>
+        <button class="btn-ghost" type="button" id="psShare" hidden>共有・写真に保存</button>
+      </div>
+      <p class="tc-note" id="psNote" role="status"></p>
+      <div class="tc-nav"><button type="button" id="psPrev">← 前の期</button><button type="button" id="psNext">次の期 →</button></div>
+      <p class="ps-hint">色とテンプレは、期データ表の「色」「テンプレ」列で期ごとに決められます。ここでテンプレを切り替えると、ほかのデザインも試せます（シートは変わりません）。</p>
     </div>
   </div>
 </dialog>
@@ -1216,7 +1351,7 @@ dialog#cardDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14,5
 
 <script>
 // ▼ Apps Script を「ウェブアプリ」としてデプロイしたときのURL（最後が /exec）に置き換えてください
-const API_URL = "https://script.google.com/macros/s/AKfycbwvtpoyiNdCUSyqyXbm3hGMj5KECri2NzqnrWJmNaYe5546KXWUCPDTg7p2BEB9y6uy6Q/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbz-HuSAlKMkI8kkEpf2r6ChJuSYQOYH95GAkqDAcPN3ZL_eOiaQ5nVbSDOZ_jWmNPugvA/exec";
 
 const STAT_NAMES = ["体力","パワー","ガード","コミュ力","学力"];
 const METRICS = [
@@ -1268,7 +1403,7 @@ async function load(){
     if (!res.ok) throw new Error(`データを取得できませんでした（HTTP ${res.status}）。少し待ってから再読み込みしてください。`);
     const json = await res.json();
     if (json.error) throw new Error("スプレッドシートを読み取れませんでした: " + json.error);
-    build(json.characters || [], json.generations || [], json.news || [], json.teams || []);
+    build(json.characters || [], json.generations || [], json.news || [], json.teams || [], json.handwriting || []);
     setStatus("");
   } catch (e) {
     setStatus(e instanceof SyntaxError || e instanceof TypeError
@@ -1277,7 +1412,7 @@ async function load(){
   }
 }
 
-function build(list, genList, newsList, teamList){
+function build(list, genList, newsList, teamList, hwList){
   news = newsList || [];
   const today = new Date();
   chars = list.map(c => {
@@ -1299,6 +1434,12 @@ function build(list, genList, newsList, teamList){
   const teams = [...new Set(chars.map(c => c.team).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ja"));
   buildGens(kis, genList);
   buildTeams(teamList);
+  // 手書きプロフ（番号か名前でキャラに結びつける）
+  chars.forEach(c => c.hw = null);
+  (hwList || []).forEach(h => {
+    const c = (h.no && chars.find(x => x.no === h.no)) || (h.name && chars.find(x => norm(x.name) === norm(h.name)));
+    if (c) c.hw = h;
+  });
   const keepKi = $("ki").value, keepTeam = $("team").value;
   $("ki").innerHTML = `<option value="">すべての期</option>` +
     kis.map(k => `<option value="${k}">${k}期生（${chars.filter(c => c.ki === k).length}人）</option>`).join("");
@@ -1534,6 +1675,7 @@ function renderGroupDetail(kind){
         <div class="gp-meta">メンバー ${g.count}人${leaderText ? `　リーダー ${leaderText}` : ""}${subText ? `　サブリーダー ${subText}` : ""}</div>
         ${addedText || bdText ? `<div class="gp-meta">${addedText ? `加入日 ${esc(addedText)}` : ""}${bdText ? `${addedText ? "　" : ""}${isGen ? "所属" : "期"} ${bdText}` : ""}</div>` : ""}
       </div>
+      ${isGen && g.count ? `<button class="btn-primary gp-poster" type="button" data-poster="${g.key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><path d="M6 18c.6-2.2 1.8-3.3 3-3.3s2.4 1.1 3 3.3M12 18c.6-2.2 1.8-3.3 3-3.3s2.4 1.1 3 3.3"/></svg>集合ポスターを見る</button>` : ""}
     </div>
     ${g.intro ? `<div class="panel"><h3>${esc(title)}の紹介</h3><p class="gp-intro">${linkify(g.intro)}</p></div>` : ""}
     ${stats}
@@ -1594,6 +1736,128 @@ const toRomaji = (() => {
   };
 })();
 const romaOf = c => c.romaji || toRomaji(c.yomi);
+
+/* ===== 手書き風プロフィール ===== */
+const HW = (() => {
+  // 書体：シートの「書体」に名前か番号（1〜5）を書く
+  const FONTS = [
+    { key: "ていねい", fam: "Klee One", wt: 600 },
+    { key: "ふんわり", fam: "Yomogi", wt: 400 },
+    { key: "まるもじ", fam: "Hachi Maru Pop", wt: 400 },
+    { key: "マーカー", fam: "Yusei Magic", wt: 400 },
+    { key: "ペン", fam: "Zen Kurenaido", wt: 400 }
+  ];
+  const INK = { "黒": "#26262B", "くろ": "#26262B", "青": "#2747A0", "あお": "#2747A0", "紺": "#1C2B66", "赤": "#C4303B", "あか": "#C4303B",
+    "ピンク": "#D94C93", "桃": "#D94C93", "紫": "#7446B3", "むらさき": "#7446B3", "緑": "#2D8653", "みどり": "#2D8653",
+    "オレンジ": "#D9731E", "橙": "#D9731E", "茶": "#7A5230", "水色": "#2794C9", "灰": "#5E6470", "金": "#A9811C" };
+  let fontsLoaded = false;
+  function loadFonts(){
+    if (fontsLoaded) return; fontsLoaded = true;
+    const l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yomogi&family=Hachi+Maru+Pop&family=Yusei+Magic&family=Zen+Kurenaido&display=swap";
+    document.head.appendChild(l);
+  }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  // シートの値（空欄なら標準値）から字のくせを決める
+  function styleOf(c){
+    const h = c.hw || {};
+    const fontIdx = (() => {
+      const f = String(h.font || "").trim();
+      if (!f) return 1;
+      const n = parseInt(f, 10);
+      if (n >= 1 && n <= FONTS.length) return n - 1;
+      const i = FONTS.findIndex(x => f.includes(x.key) || x.fam.toLowerCase() === f.toLowerCase());
+      return i >= 0 ? i : 1;
+    })();
+    const col = String(h.color || "").trim();
+    return {
+      font: FONTS[fontIdx],
+      neat: clamp(h.neat ?? 60, 0, 100),
+      size: clamp(h.size ?? 100, 60, 180) / 100,
+      weight: clamp(h.weight ?? 50, 0, 100),
+      slant: clamp(h.slant ?? 0, -30, 30),
+      ink: /^#[0-9a-f]{3,8}$/i.test(col) ? col : (INK[col] || INK["黒"])
+    };
+  }
+  // 決まった乱数（同じキャラはいつも同じくせ字になる）
+  function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  // 1文字ずつ少しずつ傾き・位置・大きさを変えて、手で書いたように見せる
+  function ink(text, st, seed, cls = ""){
+    if (!text) return "";
+    const r = rng(seed), mess = (100 - st.neat) / 100;
+    const rot = 1 + mess * 9, dy = .02 + mess * .12, sc = .03 + mess * .16, gap = mess * .06;
+    const out = [...String(text)].map(ch => {
+      if (ch === "\n") return "<br>";
+      if (ch === " " || ch === "　") return `<span class="hw-sp">${ch}</span>`;
+      const v = () => r() * 2 - 1;
+      return `<span class="hw-c" style="--r:${(v() * rot).toFixed(2)}deg;--y:${(v() * dy).toFixed(3)}em;--s:${(1 + v() * sc).toFixed(3)};--g:${(v() * gap).toFixed(3)}em">${esc(ch)}</span>`;
+    }).join("");
+    return `<span class="hw ${cls}">${out}</span>`;
+  }
+  const inkVars = st => `--hw-font:'${st.font.fam}';--hw-wt:${st.font.wt};--hw-ink:${st.ink};--hw-size:${st.size};--hw-slant:${-st.slant}deg;` +
+    `--hw-stroke:${(Math.max(0, st.weight - 50) / 50 * .045).toFixed(3)}em;--hw-alpha:${(st.weight < 50 ? .72 + st.weight / 50 * .28 : 1).toFixed(2)}`;
+
+  let list = [], idx = 0;
+  function open(arr, i){
+    loadFonts();
+    list = arr; idx = (i + arr.length) % arr.length;
+    if (!$("hwDlg").open) $("hwDlg").showModal();
+    render();
+  }
+  function render(){
+    const c = list[idx], st = styleOf(c), h = c.hw || {}, seed = c.no * 7919;
+    let k = 0;
+    const w = (t, cls) => ink(t, st, seed + (k++) * 131, cls);
+    const field = (label, value, cls = "") => `<div class="hw-f ${cls}"><span class="hw-l">${label}</span><span class="hw-v">${value ? w(value) : `<span class="hw-none">―</span>`}</span></div>`;
+    const extra = (h.extra || []).map(([q, a]) => field(esc(q), a)).join("");
+    const intro = h.intro || "";
+    const tilt = (((c.no * 37) % 7) - 3) * .6;
+    $("hwPaper").setAttribute("style", inkVars(st));
+    $("hwPaper").innerHTML = `
+      <div class="hw-top">
+        <div class="hw-head">
+          <div class="hw-title"><span class="hw-print">MY PROFILE</span><span class="hw-no">No.${c.no}</span></div>
+          <div class="hw-name">
+            <span class="hw-l">なまえ</span>
+            <span class="hw-v big">${w(c.name)}</span>
+            <span class="hw-v small">${w(c.yomi)}</span>
+          </div>
+        </div>
+        <div class="hw-photo" style="--t:${tilt}deg"><span class="hw-tape"></span><span class="pic">${pic(c)}</span></div>
+      </div>
+      <div class="hw-grid">
+        ${field("たんじょうび", c.month ? `${c.month}月${c.day}日` : "")}
+        ${field("ねんれい", `${c.age}さい`)}
+        ${field("しんちょう", `${c.height}cm`)}
+        ${field("きせい", `${c.ki}期生${c.genTeam ? "「" + c.genTeam + "」" : ""}`)}
+        ${field("しょぞく", c.team ? (c.teamGroup ? c.teamGroup.name : c.team) : "なし")}
+        ${field("IQ", String(c.iq))}
+      </div>
+      <div class="hw-grid two">
+        ${field("すきなこと", c.likes)}
+        ${field("にがてなこと", c.dislikes)}
+        ${extra}
+      </div>
+      ${c.hitokoto ? `<div class="hw-f hw-hito"><span class="hw-l">ひとこと</span><span class="hw-v">${w(c.hitokoto)}</span></div>` : ""}
+      <div class="hw-intro">
+        <span class="hw-l">じこしょうかい</span>
+        <div class="hw-lines">${intro ? w(intro, "para") : `<span class="hw-none">まだ書かれていません</span>`}</div>
+      </div>
+      <div class="hw-sign"><span class="hw-doodle" aria-hidden="true">${DOODLE}</span>${w(c.name, "sig")}</div>`;
+    $("hwTitle").textContent = `${c.name}の手書きプロフ`;
+    $("hwPrev").disabled = $("hwNext").disabled = list.length < 2;
+    $("hwScroll").scrollTop = 0;
+  }
+  const DOODLE = '<svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26c6-12 12-12 14 0s10 10 14-2"/><path d="M58 8l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6L58 25.5l-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z"/><path d="M92 18c0-6 9-6 9 0 0-6 9-6 9 0 0 7-9 11-9 14-0-3-9-7-9-14z"/></svg>';
+  function init(){
+    $("hwClose").onclick = () => $("hwDlg").close();
+    $("hwPrev").onclick = () => { idx = (idx - 1 + list.length) % list.length; render(); };
+    $("hwNext").onclick = () => { idx = (idx + 1) % list.length; render(); };
+    $("hwDlg").addEventListener("click", e => { if (e.target === $("hwDlg") || e.target === $("hwScroll")) $("hwDlg").close(); });
+    $("hwDlg").addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("hwPrev").click(); if (e.key === "ArrowRight") $("hwNext").click(); });
+  }
+  return { open, init, styleOf };
+})();
 
 /* ===== トレカ（キャンバスに描いて、そのまま画像として保存） ===== */
 const TC = (() => {
@@ -1848,7 +2112,533 @@ const TC = (() => {
     }
     reset();
   }
-  return { open, init, draw, rarityOf };
+  return { open, init, draw, rarityOf, util: { getImg, fontsReady, fit, spaced, chamfer, rrect, grad, brandMark, JP, NUM } };
+})();
+
+/* ===== 期の集合ポスター（キャンバスに描いて、画像として保存） ===== */
+const PS = (() => {
+  const W = 1080, H = 1528;
+  const U = TC.util;
+  const JP = U.JP, NUM = U.NUM;
+  const MIN = '"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif';
+
+  /* --- 色：期データ表の「色」（色の名前か #カラーコード） --- */
+  const COLOR_NAMES = { "赤": "#E5484D", "あか": "#E5484D", "青": "#2F6BFF", "あお": "#2F6BFF", "水色": "#38D9FF", "空色": "#38D9FF", "紺": "#24318F",
+    "緑": "#22B573", "みどり": "#22B573", "黄緑": "#8CCB3A", "黄": "#F5C518", "黄色": "#F5C518", "オレンジ": "#FF8A2B", "橙": "#FF8A2B",
+    "ピンク": "#FF5FA2", "桃": "#FF5FA2", "紫": "#8E5CF7", "むらさき": "#8E5CF7", "茶": "#9A6235", "黒": "#2A2F3A", "白": "#DCE3EA", "金": "#D4A62A",
+    "銀": "#A8B3BF", "灰": "#7A8494", "グレー": "#7A8494", "赤紫": "#C8418E", "青緑": "#16B3A6", "水": "#38D9FF" };
+  const AUTO = ["#38D9FF", "#FF5FA2", "#FF8A2B", "#22B573", "#8E5CF7", "#F5C518", "#E5484D", "#2F6BFF"];
+  const toRGB = h => { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(x => x + x).join(""); const n = parseInt(h.slice(0, 6), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const css = (a, al = 1) => `rgba(${a.map(v => Math.round(v)).join(",")},${al})`;
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const lum = a => (.299 * a[0] + .587 * a[1] + .114 * a[2]) / 255;
+  function colorOf(g){
+    const s = String(g.info.color || "").trim();
+    const hex = /^#?[0-9a-f]{6}$|^#?[0-9a-f]{3}$/i.test(s) ? (s[0] === "#" ? s : "#" + s) : COLOR_NAMES[s] || AUTO[(g.ki - 1) % AUTO.length];
+    const c = toRGB(hex), K = [5, 10, 18], Wt = [255, 255, 255];
+    return { c, hex, dark: mix(c, K, .55), deep: mix(c, K, .82), light: mix(c, Wt, .55), pale: mix(c, Wt, .88), on: lum(c) > .62 ? "#14181F" : "#FFFFFF" };
+  }
+
+  /* --- テンプレ：期データ表の「テンプレ」（名前か番号）。空欄なら期ごとに順番に割り当て --- */
+  const TEMPLATES = [
+    { key: "cyber", name: "サイバー", alias: ["サイバー", "スタンダード", "公式", "未来", "近未来"] },
+    { key: "pop", name: "ポップ", alias: ["ポップ", "カラフル", "アイドル"] },
+    { key: "wa", name: "和風", alias: ["和風", "和", "和モダン", "和柄"] },
+    { key: "cinema", name: "シネマ", alias: ["シネマ", "映画", "ムービー"] },
+    { key: "magazine", name: "マガジン", alias: ["マガジン", "雑誌", "表紙"] },
+    { key: "album", name: "アルバム", alias: ["アルバム", "卒アル", "卒業アルバム", "写真"] }
+  ];
+  function templateOf(g){
+    const s = String(g.info.template || "").trim();
+    const n = parseInt(s, 10);
+    if (n >= 1 && n <= TEMPLATES.length) return n - 1;
+    const i = TEMPLATES.findIndex(t => t.key === s.toLowerCase() || t.alias.some(a => s === a || (s && s.includes(a) && a.length > 1)));
+    return i >= 0 ? i : (g.ki - 1) % TEMPLATES.length;
+  }
+
+  /* --- 共通の部品 --- */
+  function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const kan = n => { const d = "〇一二三四五六七八九"; if (n < 10) return d[n]; if (n < 20) return "十" + (n % 10 ? d[n % 10] : ""); if (n < 100) return d[Math.floor(n / 10)] + "十" + (n % 10 ? d[n % 10] : ""); return String(n); };
+  const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "TH" : ["TH", "ST", "ND", "RD"][n % 10] || "TH");
+  const initial = c => Array.from(c.name.split(" ")[1] || c.name)[0] || "?";
+  function shapePath(ctx, shape, x, y, w, h, r = 0){
+    if (shape === "circle") { ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); }
+    else if (shape === "chamfer") U.chamfer(ctx, x, y, w, h, r);
+    else if (shape === "round") U.rrect(ctx, x, y, w, h, r);
+    else { ctx.beginPath(); ctx.rect(x, y, w, h); }
+  }
+  // 写真をはみ出さないように切り抜いて描く（顔が切れないよう上寄せ）。画像がないときは頭文字
+  function photo(P, c, x, y, w, h, { shape = "rect", r = 0, bg, ink = "#fff", focus = .12 } = {}){
+    const ctx = P.ctx, im = P.imgs.get(c);
+    ctx.save(); shapePath(ctx, shape, x, y, w, h, r); ctx.clip();
+    if (im) {
+      const s = Math.max(w / im.width, h / im.height), dw = im.width * s, dh = im.height * s;
+      ctx.drawImage(im, x + (w - dw) / 2, y - (dh - h) * focus, dw, dh);
+    } else {
+      ctx.fillStyle = bg || U.grad(ctx, x, y, x + w, y + h, [css(P.T.light), css(P.T.c), css(P.T.dark)]); ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = ink; ctx.globalAlpha = .9; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `800 ${Math.min(w, h) * .46}px ${JP}`; ctx.fillText(initial(c), x + w / 2, y + h / 2 + Math.min(w, h) * .03);
+      ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+  // 名前などを幅に収めて描く
+  function label(ctx, text, x, y, maxW, size, weight, fam, color, align = "center"){
+    if (!text) return;
+    U.fit(ctx, text, maxW, size, weight, fam); ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.textAlign = "left";
+  }
+  // n人を枠に収まるいちばん大きいマス目で並べる（最後の段は真ん中寄せ）
+  function grid(n, x, y, w, h, ratio, gap, maxW = 1e9){
+    if (!n) return [];
+    let best = null;
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      let cw = Math.min(maxW, (w - gap * (cols - 1)) / cols), ch = cw * ratio;
+      if (ch * rows + gap * (rows - 1) > h) { ch = (h - gap * (rows - 1)) / rows; cw = ch / ratio; }
+      if (!best || cw > best.cw - .01) best = { cols, rows, cw, ch };
+    }
+    const { cols, rows, cw, ch } = best, th = rows * ch + (rows - 1) * gap, y0 = y + (h - th) / 2;
+    return Array.from({ length: n }, (_, i) => {
+      const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols, rw = inRow * cw + (inRow - 1) * gap;
+      return { x: x + (w - rw) / 2 + (i - r * cols) * (cw + gap), y: y0 + r * (ch + gap), w: cw, h: ch };
+    });
+  }
+  function wrap(ctx, text, maxW){
+    const out = []; let line = "";
+    for (const ch of text) { if (ch === "\n") { out.push(line); line = ""; continue; } if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; }
+    if (line) out.push(line);
+    return out;
+  }
+  function vertical(ctx, text, x, y, size, gap = 1.04){
+    ctx.textAlign = "center";
+    for (const ch of text) {
+      if ("ー〜～-—…（）()「」".includes(ch)) { ctx.save(); ctx.translate(x, y + size * .45); ctx.rotate(Math.PI / 2); ctx.fillText(ch, 0, size * .36); ctx.restore(); }
+      else ctx.fillText(ch, x, y + size * .86);
+      y += size * gap;
+    }
+    ctx.textAlign = "left";
+    return y;
+  }
+  const roleOf = (P, c) => c === P.L ? "リーダー" : P.subs.includes(c) ? "サブリーダー" : "";
+  function star(ctx, x, y, r, pts = 5, inner = .45){
+    ctx.beginPath();
+    for (let i = 0; i < pts * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / pts, rr = i % 2 ? r * inner : r; ctx.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+    ctx.closePath();
+  }
+  function footer(P, y, color, sub){
+    const ctx = P.ctx;
+    U.brandMark(ctx, 60, y - 30, 40);
+    ctx.fillStyle = color; ctx.font = `800 24px ${JP}`; ctx.fillText("松電キャラクターズ", 112, y);
+    ctx.font = `700 20px ${NUM}`; ctx.textAlign = "right"; ctx.fillStyle = sub || color;
+    ctx.fillText(`GENERATION ${P.ki}  ·  ${P.count} MEMBERS`, W - 60, y); ctx.textAlign = "left";
+  }
+  // 大きく見せる人（リーダーとサブリーダー2人まで）と、そのほかの人
+  const split = P => { const feat = [P.L, ...P.subs].filter(Boolean).slice(0, 3); return { feat, rest: P.members.filter(c => !feat.includes(c)) }; };
+
+  /* ============ テンプレ1：サイバー ============ */
+  function drawCyber(P){
+    const { ctx, T } = P;
+    ctx.fillStyle = U.grad(ctx, 0, 0, 0, H, ["#050A12", css(T.deep), "#050A12"]); ctx.fillRect(0, 0, W, H);
+    let rg = ctx.createRadialGradient(W / 2, 260, 20, W / 2, 260, 760); rg.addColorStop(0, css(T.c, .38)); rg.addColorStop(1, css(T.c, 0));
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css(T.light, .07); ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 54) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 54) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.save(); ctx.globalAlpha = .12; ctx.fillStyle = css(T.c);
+    ctx.beginPath(); ctx.moveTo(0, 340); ctx.lineTo(W, 120); ctx.lineTo(W, 190); ctx.lineTo(0, 410); ctx.fill(); ctx.restore();
+    // 角の飾り
+    ctx.strokeStyle = css(T.light, .8); ctx.lineWidth = 3;
+    [[36, 36, 1, 1], [W - 36, 36, -1, 1], [36, H - 36, 1, -1], [W - 36, H - 36, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + 60 * sy); ctx.lineTo(x, y); ctx.lineTo(x + 60 * sx, y); ctx.stroke(); });
+    // タイトル
+    ctx.fillStyle = css(T.light); ctx.font = `700 22px ${NUM}`; U.spaced(ctx, "MATSUDEN CHARACTERS", W / 2, 104, 9, "center");
+    ctx.font = `800 210px ${NUM}`; const nw = ctx.measureText(String(P.ki)).width;
+    ctx.font = `800 76px ${JP}`; const kw = ctx.measureText("期生").width;
+    const x0 = W / 2 - (nw + 16 + kw) / 2;
+    ctx.shadowColor = css(T.c, .9); ctx.shadowBlur = 40; ctx.fillStyle = "#fff";
+    ctx.font = `800 210px ${NUM}`; ctx.fillText(String(P.ki), x0, 300);
+    ctx.font = `800 76px ${JP}`; ctx.fillText("期生", x0 + nw + 16, 296); ctx.shadowBlur = 0;
+    label(ctx, P.team ? `「${P.team}」` : "GENERATION " + P.ki, W / 2, 378, W - 160, 52, 800, JP, css(T.light));
+    // 大きく見せる人
+    const { feat, rest } = split(P);
+    let top = 430;
+    if (feat.length) {
+      const big = !rest.length ? 1.18 : rest.length > 8 ? .84 : 1;
+      const sizes = feat.map((c, i) => i === 0 ? [300 * big, 370 * big] : [220 * big, 272 * big]);
+      const order = feat.length === 3 ? [1, 0, 2] : feat.length === 2 ? [0, 1] : [0];
+      const total = order.reduce((a, i) => a + sizes[i][0], 0) + 40 * (order.length - 1);
+      let x = W / 2 - total / 2;
+      const baseY = top + 30, maxH = sizes[0][1];
+      order.forEach(i => {
+        const c = feat[i], [w, h] = sizes[i], y = baseY + (maxH - h) * .6;
+        U.chamfer(ctx, x - 6, y - 6, w + 12, h + 12, 28); ctx.fillStyle = css(T.c, .25); ctx.fill();
+        ctx.shadowColor = css(T.c); ctx.shadowBlur = 24; ctx.strokeStyle = css(T.light); ctx.lineWidth = 3; ctx.stroke(); ctx.shadowBlur = 0;
+        photo(P, c, x, y, w, h, { shape: "chamfer", r: 24 });
+        const lab = i === 0 && c === P.L ? "LEADER" : c === P.L ? "LEADER" : "SUB LEADER";
+        ctx.font = `700 ${i === 0 ? 20 : 16}px ${NUM}`; const lw = ctx.measureText(lab).width + 34;
+        U.chamfer(ctx, x + w / 2 - lw / 2, y + h - 18, lw, 36, 10); ctx.fillStyle = css(T.c); ctx.fill();
+        ctx.fillStyle = T.on; ctx.textAlign = "center"; ctx.fillText(lab, x + w / 2, y + h + 7); ctx.textAlign = "left";
+        label(ctx, c.name, x + w / 2, y + h + 64, w + 30, i === 0 ? 40 : 30, 800, JP, "#fff");
+        x += w + 40;
+      });
+      top = baseY + maxH + 100;
+    }
+    // そのほかのメンバー
+    const cells = grid(rest.length, 70, top + 10, W - 140, H - 150 - top - 10, 1.32, 22, rest.length <= 4 ? 300 : 200);
+    rest.forEach((c, i) => {
+      const b = cells[i], pw = b.w, ph = b.w;
+      U.chamfer(ctx, b.x, b.y, pw, ph, pw * .12); ctx.fillStyle = css(T.c, .2); ctx.fill(); ctx.strokeStyle = css(T.light, .7); ctx.lineWidth = 2; ctx.stroke();
+      photo(P, c, b.x + 4, b.y + 4, pw - 8, ph - 8, { shape: "chamfer", r: pw * .1 });
+      const role = roleOf(P, c);
+      label(ctx, c.name, b.x + pw / 2, b.y + ph + Math.min(34, b.h * .2), pw + 16, Math.max(14, Math.min(26, pw * .15)), 700, JP, "#E7F2FB");
+      if (role) label(ctx, role, b.x + pw / 2, b.y + ph + Math.min(58, b.h * .31), pw, Math.max(11, Math.min(17, pw * .1)), 700, JP, css(T.light));
+    });
+    ctx.strokeStyle = css(T.light, .3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(60, H - 110); ctx.lineTo(W - 60, H - 110); ctx.stroke();
+    footer(P, H - 62, "#E7F2FB", css(T.light));
+  }
+
+  /* ============ テンプレ2：ポップ ============ */
+  function drawPop(P){
+    const { ctx, T, rnd } = P;
+    const base = mix(T.c, [255, 255, 255], lum(T.c) < .35 ? .15 : 0);
+    ctx.fillStyle = css(base); ctx.fillRect(0, 0, W, H);
+    // 放射の光
+    ctx.save(); ctx.translate(W / 2, 300); ctx.fillStyle = "rgba(255,255,255,.12)";
+    for (let i = 0; i < 24; i += 2) { const a = i * Math.PI / 12; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1900, a, a + Math.PI / 12); ctx.fill(); }
+    ctx.restore();
+    // 水玉
+    ctx.fillStyle = "rgba(255,255,255,.2)";
+    for (let y = 0; y < H + 60; y += 64) for (let x = (y / 64) % 2 ? 32 : 0; x < W + 60; x += 64) { ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); }
+    // タイトルの札
+    ctx.save(); ctx.translate(W / 2, 210); ctx.rotate(-.045);
+    U.rrect(ctx, -400, -120, 800, 210, 46); ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.save(); ctx.translate(10, 14); ctx.fill(); ctx.restore();
+    U.rrect(ctx, -400, -120, 800, 210, 46); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = css(T.dark); ctx.stroke();
+    ctx.fillStyle = css(T.dark); ctx.textAlign = "center";
+    ctx.font = `900 150px ${JP}`; ctx.fillText(`${P.ki}期生`, 0, 40);
+    ctx.textAlign = "left"; ctx.restore();
+    // 「全員集合！」のシール
+    ctx.save(); ctx.translate(W - 170, 110); ctx.rotate(.18);
+    star(ctx, 0, 0, 108, 14, .8); ctx.fillStyle = "#FFE14D"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = css(T.dark); ctx.stroke();
+    ctx.fillStyle = css(T.dark); ctx.textAlign = "center"; ctx.font = `900 34px ${JP}`; ctx.fillText("全員", 0, -6); ctx.fillText("集合！", 0, 34); ctx.textAlign = "left"; ctx.restore();
+    // チーム名
+    const tn = P.team ? P.team : `${P.count}人のなかま`;
+    const s = U.fit(ctx, tn, W - 200, 58, 900, JP); ctx.textAlign = "center";
+    ctx.lineJoin = "round"; ctx.lineWidth = 12; ctx.strokeStyle = css(T.dark); ctx.strokeText(tn, W / 2, 400);
+    ctx.fillStyle = "#fff"; ctx.fillText(tn, W / 2, 400); ctx.textAlign = "left";
+    // メンバー（リーダーは王冠つき）
+    const { feat, rest } = split(P);
+    let top = 450;
+    const bubble = (c, cx, cy, r, i) => {
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.22)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+      ctx.beginPath(); ctx.arc(cx, cy, r + r * .09, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
+      photo(P, c, cx - r, cy - r, r * 2, r * 2, { shape: "circle", focus: .1 });
+      if (c === P.L) {
+        ctx.save(); ctx.translate(cx + r * .55, cy - r * .9); ctx.rotate(.3); const k = r / 100;
+        ctx.beginPath(); ctx.moveTo(-40 * k, 22 * k); ctx.lineTo(-46 * k, -24 * k); ctx.lineTo(-20 * k, -2 * k); ctx.lineTo(0, -34 * k); ctx.lineTo(20 * k, -2 * k); ctx.lineTo(46 * k, -24 * k); ctx.lineTo(40 * k, 22 * k); ctx.closePath();
+        ctx.fillStyle = "#FFD23F"; ctx.fill(); ctx.lineWidth = 4 * k; ctx.strokeStyle = css(T.dark); ctx.stroke(); ctx.restore();
+      }
+      // 名前の札（少し傾ける）
+      const fs = Math.max(13, Math.min(30, r * .3)), role = roleOf(P, c);
+      ctx.save(); ctx.translate(cx, cy + r + fs * .6); ctx.rotate((rnd() - .5) * .12);
+      ctx.font = `900 ${fs}px ${JP}`; const tw = Math.min(ctx.measureText(c.name).width, r * 2.4), pw = tw + fs * 1.4;
+      U.rrect(ctx, -pw / 2, -fs * .95, pw, fs * 1.6, fs * .8); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = Math.max(2, fs * .12); ctx.strokeStyle = css(T.dark); ctx.stroke();
+      label(ctx, c.name, 0, fs * .32, r * 2.4, fs, 900, JP, css(T.dark));
+      if (role) { ctx.font = `900 ${fs * .62}px ${JP}`; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.lineWidth = 5; ctx.strokeStyle = css(T.dark); ctx.strokeText(role, 0, -fs * 1.2); ctx.fillText(role, 0, -fs * 1.2); ctx.textAlign = "left"; }
+      ctx.restore();
+    };
+    if (feat.length) {
+      const R = !rest.length ? [210, 150] : rest.length > 8 ? [140, 100] : [170, 118];
+      const order = feat.length === 3 ? [1, 0, 2] : feat.length === 2 ? [0, 1] : [0];
+      const ws = order.map(i => (i === 0 ? R[0] : R[1]) * 2 + 60), total = ws.reduce((a, b) => a + b, 0);
+      let x = W / 2 - total / 2;
+      order.forEach((i, k) => { const r = i === 0 ? R[0] : R[1]; bubble(feat[i], x + ws[k] / 2, top + 30 + R[0] + (i === 0 ? 0 : R[0] - r + 30), r, i); x += ws[k]; });
+      top += R[0] * 2 + 140;
+    }
+    const cells = grid(rest.length, 60, top, W - 120, H - 110 - top, 1.28, 26, rest.length <= 4 ? 320 : 230);
+    rest.forEach((c, i) => { const b = cells[i], r = b.w * .4; bubble(c, b.x + b.w / 2, b.y + r + b.w * .06, r, i + 3); });
+    // きらきら
+    for (let i = 0; i < 16; i++) { star(ctx, rnd() * W, 470 + rnd() * (H - 600), 8 + rnd() * 14, 4, .3); ctx.fillStyle = i % 3 ? "#fff" : "#FFE14D"; ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1; }
+    ctx.fillStyle = css(T.dark, .9); ctx.fillRect(0, H - 96, W, 96);
+    footer(P, H - 36, "#fff");
+  }
+
+  /* ============ テンプレ3：和風 ============ */
+  function drawWa(P){
+    const { ctx, T, rnd } = P;
+    const ink = mix(T.dark, [40, 26, 18], .35);
+    ctx.fillStyle = "#F3EBDA"; ctx.fillRect(0, 0, W, H);
+    // 和紙の繊維
+    for (let i = 0; i < 1400; i++) { ctx.fillStyle = `rgba(120,90,50,${(.03 + rnd() * .06).toFixed(3)})`; ctx.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 2.5, 1 + rnd() * 2.5); }
+    ctx.strokeStyle = "rgba(140,105,60,.08)"; ctx.lineWidth = 1;
+    for (let i = 0; i < 120; i++) { const x = rnd() * W, y = rnd() * H; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 20 - rnd() * 40, y + 10, x + 40 - rnd() * 80, y + 20 - rnd() * 40); ctx.stroke(); }
+    // 青海波（下の帯）
+    ctx.save(); ctx.beginPath(); ctx.rect(0, H - 210, W, 210); ctx.clip();
+    ctx.fillStyle = css(T.pale); ctx.fillRect(0, H - 210, W, 210);
+    const R = 46;
+    for (let row = 0; row < 7; row++) for (let col = -1; col < W / (R * 2) + 2; col++) {
+      const cx = col * R * 2 + (row % 2 ? R : 0), cy = H - 210 + row * R * .5 + R * .3;
+      for (let k = 4; k >= 1; k--) { ctx.beginPath(); ctx.arc(cx, cy, R * k / 4, Math.PI, 0); ctx.fillStyle = k % 2 ? css(T.c, .55) : "#F3EBDA"; ctx.fill(); }
+    }
+    ctx.restore();
+    // 枠
+    ctx.strokeStyle = css(ink); ctx.lineWidth = 4; ctx.strokeRect(30, 30, W - 60, H - 60); ctx.lineWidth = 1.5; ctx.strokeRect(42, 42, W - 84, H - 84);
+    // 縦書きのタイトル
+    const tx = W - 140;
+    ctx.fillStyle = css(T.dark, .12); ctx.fillRect(tx - 70, 42, 140, H - 84 - 210);
+    ctx.fillStyle = css(ink); ctx.font = `800 104px ${MIN}`;
+    const yEnd = vertical(ctx, `第${kan(P.ki)}期生`, tx, 90, 104, 1.02);
+    if (P.team) {
+      const n = [...P.team].length, size = Math.max(30, Math.min(54, (H - 330 - 90) / n / 1.04));
+      ctx.fillStyle = css(T.dark); ctx.font = `700 ${size}px ${MIN}`; vertical(ctx, P.team, tx - 120, 110, size);
+    }
+    // 落款（はんこ）
+    const sy = Math.min(yEnd + 30, H - 420);
+    ctx.save(); ctx.translate(tx, sy + 60); ctx.rotate(-.06);
+    U.rrect(ctx, -52, -52, 104, 104, 12); ctx.fillStyle = "#C8322B"; ctx.fill();
+    ctx.strokeStyle = "#F3EBDA"; ctx.lineWidth = 3; U.rrect(ctx, -44, -44, 88, 88, 8); ctx.stroke();
+    ctx.fillStyle = "#F3EBDA"; ctx.font = `800 36px ${MIN}`; ctx.textAlign = "center"; ctx.fillText("松", 18, -4); ctx.fillText("電", 18, 36); ctx.fillText("名", -18, -4); ctx.fillText("鑑", -18, 36); ctx.textAlign = "left";
+    ctx.restore();
+    // メンバー
+    const ax = 76, aw = tx - 210 - ax + (P.team ? 0 : 110);
+    const { feat, rest } = split(P);
+    let top = 80;
+    const frame = (c, b, big) => {
+      const pw = b.w, ph = b.w * 1.18;
+      ctx.fillStyle = "#FFFDF7"; ctx.fillRect(b.x - 6, b.y - 6, pw + 12, ph + 12);
+      ctx.strokeStyle = css(ink, .7); ctx.lineWidth = 1.5; ctx.strokeRect(b.x - 6, b.y - 6, pw + 12, ph + 12);
+      photo(P, c, b.x, b.y, pw, ph, { bg: U.grad(ctx, b.x, b.y, b.x, b.y + ph, [css(T.light), css(T.c)]) });
+      const role = roleOf(P, c);
+      if (role) {
+        const rs = Math.max(12, Math.min(22, pw * .11)), rt = role === "リーダー" ? "筆頭" : "副";
+        ctx.fillStyle = "#C8322B"; ctx.fillRect(b.x + 8, b.y + 8, rs * 1.5, rs * (rt.length + .6) * 1.04);
+        ctx.fillStyle = "#fff"; ctx.font = `800 ${rs}px ${MIN}`; vertical(ctx, rt, b.x + 8 + rs * .75, b.y + 8 + rs * .2, rs);
+      }
+      label(ctx, c.name, b.x + pw / 2, b.y + ph + (big ? 52 : Math.max(26, pw * .17)), pw + 20, big ? 34 : Math.max(14, Math.min(26, pw * .15)), 700, MIN, css(ink));
+    };
+    if (feat.length) {
+      const fw = rest.length ? Math.min(250, (aw - 40 * (feat.length - 1)) / feat.length) : Math.min(300, (aw - 40) / Math.max(2, feat.length));
+      const cells = grid(feat.length, ax, top, aw, fw * 1.18 + 70, (fw * 1.18 + 70) / fw, 40, fw);
+      feat.forEach((c, i) => frame(c, cells[i], true));
+      top += cells[0].h + 50;
+      ctx.strokeStyle = css(ink, .5); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ax + 40, top - 20); ctx.lineTo(ax + aw - 40, top - 20); ctx.stroke();
+    }
+    const cells = grid(rest.length, ax, top, aw, H - 250 - top, 1.5, 20, rest.length <= 4 ? 290 : 200);
+    rest.forEach((c, i) => frame(c, cells[i], false));
+    ctx.fillStyle = css(ink); ctx.font = `700 22px ${MIN}`; ctx.textAlign = "right"; ctx.fillText(`松電キャラクターズ　総勢${P.count}名`, W - 70, H - 64); ctx.textAlign = "left";
+  }
+
+  /* ============ テンプレ4：シネマ ============ */
+  function drawCinema(P){
+    const { ctx, T } = P;
+    ctx.fillStyle = "#07080B"; ctx.fillRect(0, 0, W, H);
+    const hero = P.L || P.members[0];
+    const HH = 900;
+    if (hero) {
+      photo(P, hero, 0, 0, W, HH, { focus: .08, bg: U.grad(ctx, 0, 0, W, HH, [css(T.dark), css(T.c), "#07080B"]) });
+      ctx.save(); ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = css(T.c, .7); ctx.fillRect(0, 0, W, HH); ctx.restore();
+    }
+    let gr = ctx.createLinearGradient(0, HH * .45, 0, HH); gr.addColorStop(0, "rgba(7,8,11,0)"); gr.addColorStop(1, "rgba(7,8,11,1)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, HH);
+    gr = ctx.createLinearGradient(0, 0, 0, 260); gr.addColorStop(0, "rgba(7,8,11,.85)"); gr.addColorStop(1, "rgba(7,8,11,0)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, 260);
+    // キャッチコピー
+    const tag = (P.intro.split(/[\n。！!？?]/)[0] || "").trim() || `${P.count}人の物語が、いま動き出す。`;
+    label(ctx, tag, W / 2, 96, W - 160, 34, 500, MIN, "rgba(255,255,255,.9)");
+    ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = `600 18px ${NUM}`; U.spaced(ctx, "MATSUDEN CHARACTERS PRESENTS", W / 2, 140, 8, "center");
+    // タイトル
+    const title = P.team || `${P.ki}期生`;
+    ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 30;
+    label(ctx, title, W / 2, 820, W - 120, 132, 900, MIN, "#fff");
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = css(T.light); ctx.font = `700 26px ${NUM}`; U.spaced(ctx, `THE ${ord(P.ki)} GENERATION`, W / 2, 880, 12, "center");
+    if (hero) { ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = `700 22px ${JP}`; ctx.textAlign = "center"; ctx.fillText(`主演　${hero.name}`, W / 2, 932); ctx.textAlign = "left"; }
+    // ほかのメンバーの小さな写真
+    const rest = P.members.filter(c => c !== hero);
+    const cells = grid(rest.length, 60, 970, W - 120, 300, 1.62, 14, rest.length <= 4 ? 180 : 150);
+    rest.forEach((c, i) => {
+      const b = cells[i], ph = b.w * 1.32;
+      photo(P, c, b.x, b.y, b.w, ph, { bg: U.grad(ctx, b.x, b.y, b.x, b.y + ph, [css(T.dark), "#15171C"]) });
+      ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.strokeRect(b.x + .5, b.y + .5, b.w - 1, ph - 1);
+      label(ctx, c.name, b.x + b.w / 2, b.y + ph + Math.max(18, b.w * .19), b.w + 10, Math.max(11, Math.min(20, b.w * .14)), 700, JP, "rgba(255,255,255,.85)");
+    });
+    // クレジット
+    const cy = Math.max(1300, (cells.length ? cells[cells.length - 1].y + cells[0].h : 1000) + 30);
+    const credit = `松電キャラクターズ　${P.ki}期生${P.team ? "「" + P.team + "」" : ""}　出演 ${P.members.map(c => c.name).join("　")}` +
+      (P.L ? `　リーダー ${P.L.name}` : "") + (P.subs.length ? `　サブリーダー ${P.subs.map(c => c.name).join("・")}` : "");
+    ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = `500 17px ${JP}`;
+    const lines = wrap(ctx, credit, W - 200).slice(0, 4);
+    ctx.textAlign = "center"; lines.forEach((l, i) => ctx.fillText(l, W / 2, cy + i * 26)); ctx.textAlign = "left";
+    const by = H - 78;
+    ctx.fillStyle = "#fff"; ctx.font = `800 40px ${NUM}`; U.spaced(ctx, "NOW SHOWING", W / 2, by - 40, 14, "center");
+    ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 2; ctx.strokeRect(70, by - 16, 92, 40);
+    ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.font = `700 18px ${NUM}`; ctx.textAlign = "center"; ctx.fillText("ALL AGES", 116, by + 11);
+    ctx.textAlign = "right"; ctx.font = `700 18px ${JP}`; ctx.fillText("© 松電キャラクターズ", W - 70, by + 11); ctx.textAlign = "left";
+  }
+
+  /* ============ テンプレ5：マガジン ============ */
+  function drawMagazine(P){
+    const { ctx, T, rnd } = P;
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+    const hero = P.L || P.members[0], HH = 1040;
+    if (hero) photo(P, hero, 0, 0, W, HH, { focus: .05, bg: U.grad(ctx, 0, 0, W, HH, [css(T.pale), css(T.light), css(T.c)]), ink: css(T.dark) });
+    let gr = ctx.createLinearGradient(0, 0, W * .7, 0); gr.addColorStop(0, "rgba(0,0,0,.55)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 230, W, HH - 230);
+    gr = ctx.createLinearGradient(0, 0, 0, 260); gr.addColorStop(0, "rgba(0,0,0,.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, 260);
+    // 題字
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 16;
+    const s = U.fit(ctx, "MATSUDEN", W - 80, 220, 800, NUM); ctx.fillStyle = css(T.c); ctx.fillText("MATSUDEN", 40, 30 + s * .78); ctx.restore();
+    ctx.fillStyle = "#fff"; ctx.font = `800 24px ${JP}`; ctx.fillText("松電キャラクターズ 公式マガジン", 46, 250);
+    ctx.font = `700 22px ${NUM}`; ctx.textAlign = "right"; ctx.fillText(`VOL.${P.ki}`, W - 46, 250); ctx.textAlign = "left";
+    // 見出し
+    const lines = [
+      [`${P.ki}期生`, 120, 900, "#fff"],
+      [P.team ? `「${P.team}」` : "", 50, 800, css(T.light)],
+      [`総勢${P.count}人 大特集`, 46, 900, "#fff"],
+      [P.L ? `リーダー ${P.L.name}` : "", 32, 800, "#fff"],
+      [P.subs.length ? `サブリーダー ${P.subs.map(c => c.name).join("・")}` : "", 26, 700, "rgba(255,255,255,.85)"]
+    ].filter(l => l[0]);
+    let y = 420;
+    lines.forEach(([t, sz, wt, col], i) => {
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 12;
+      label(ctx, t, 50, y, W * .62, sz, wt, JP, col, "left"); ctx.restore();
+      if (i === 0) { ctx.fillStyle = css(T.c); ctx.fillRect(52, y + 22, 120, 8); y += 30; }
+      y += sz * 1.35;
+    });
+    // 「保存版」バッジ
+    ctx.save(); ctx.translate(W - 150, HH - 150); ctx.rotate(-.12);
+    ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2); ctx.fillStyle = "#FFE14D"; ctx.fill();
+    ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.font = `900 30px ${JP}`; ctx.fillText("永久", 0, -10); ctx.fillText("保存版", 0, 30); ctx.textAlign = "left"; ctx.restore();
+    // メンバー一覧
+    ctx.fillStyle = css(T.c); ctx.fillRect(0, HH, W, 8);
+    ctx.fillStyle = "#14181F"; ctx.font = `800 30px ${NUM}`; ctx.fillText("MEMBERS", 50, HH + 62);
+    ctx.font = `700 20px ${JP}`; ctx.fillStyle = "#6B7380"; ctx.fillText(`${P.ki}期生のなかまたち`, 240, HH + 60);
+    const others = P.members.filter(c => c !== hero);
+    const cells = grid(others.length, 50, HH + 90, W - 260, H - HH - 120, 1.32, 14, 150);
+    others.forEach((c, i) => {
+      const b = cells[i];
+      ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.y + b.w / 2, b.w / 2 + 3, 0, Math.PI * 2); ctx.fillStyle = css(T.c); ctx.fill();
+      photo(P, c, b.x, b.y, b.w, b.w, { shape: "circle" });
+      label(ctx, c.name, b.x + b.w / 2, b.y + b.w + Math.max(17, b.w * .2), b.w + 14, Math.max(11, Math.min(19, b.w * .15)), 700, JP, "#14181F");
+    });
+    // バーコード
+    const bx = W - 190, by = H - 130;
+    ctx.fillStyle = "#fff"; ctx.fillRect(bx - 10, by - 10, 160, 104);
+    let x = bx; ctx.fillStyle = "#111";
+    while (x < bx + 140) { const w = 1 + Math.floor(rnd() * 4); ctx.fillRect(x, by, w, 66); x += w + 1 + Math.floor(rnd() * 3); }
+    ctx.font = `600 14px ${NUM}`; ctx.fillText(`4 9${String(P.ki).padStart(2, "0")}0 ${String(P.count).padStart(3, "0")}`, bx, by + 86);
+  }
+
+  /* ============ テンプレ6：アルバム ============ */
+  function drawAlbum(P){
+    const { ctx, T, rnd } = P;
+    ctx.fillStyle = css(T.pale); ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 900; i++) { ctx.fillStyle = `rgba(255,255,255,${(.2 + rnd() * .3).toFixed(2)})`; ctx.fillRect(rnd() * W, rnd() * H, 2, 2); }
+    // ページ
+    U.rrect(ctx, 40, 40, W - 80, H - 80, 20); ctx.fillStyle = "#FFFDF8"; ctx.fill();
+    ctx.strokeStyle = css(T.c, .5); ctx.lineWidth = 2; ctx.setLineDash([10, 8]); U.rrect(ctx, 58, 58, W - 116, H - 116, 14); ctx.stroke(); ctx.setLineDash([]);
+    // リボンの見出し
+    const ry = 110;
+    ctx.fillStyle = css(T.dark);
+    [[-1], [1]].forEach(([d]) => { ctx.beginPath(); const ex = W / 2 + d * 360; ctx.moveTo(ex, ry + 10); ctx.lineTo(ex + d * 70, ry + 10); ctx.lineTo(ex + d * 46, ry + 50); ctx.lineTo(ex + d * 70, ry + 90); ctx.lineTo(ex, ry + 90); ctx.fill(); });
+    ctx.fillStyle = css(T.c); ctx.fillRect(W / 2 - 370, ry, 740, 90);
+    label(ctx, `${P.ki}期生 メモリアルアルバム`, W / 2, ry + 62, 680, 46, 900, JP, T.on);
+    label(ctx, P.team ? `「${P.team}」` : "", W / 2, ry + 160, W - 200, 44, 800, JP, css(T.dark));
+    ctx.fillStyle = "#8A8577"; ctx.font = `700 20px ${NUM}`; U.spaced(ctx, `MATSUDEN CHARACTERS · ${P.count} MEMBERS`, W / 2, ry + (P.team ? 204 : 160), 6, "center");
+    // 写真（リーダー → サブリーダー → 番号順）
+    const top = ry + (P.team ? 250 : 210);
+    const order = [...[P.L, ...P.subs].filter(Boolean), ...P.members.filter(c => c !== P.L && !P.subs.includes(c))];
+    const cells = grid(order.length, 90, top, W - 180, H - 150 - top, 1.62, 26, order.length <= 4 ? 340 : 230);
+    order.forEach((c, i) => {
+      const b = cells[i], ph = b.w * 1.2, tilt = (rnd() - .5) * .05;
+      ctx.save(); ctx.translate(b.x + b.w / 2, b.y + ph / 2); ctx.rotate(tilt); ctx.translate(-(b.x + b.w / 2), -(b.y + ph / 2));
+      ctx.shadowColor = "rgba(0,0,0,.14)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = "#fff"; ctx.fillRect(b.x - 8, b.y - 8, b.w + 16, ph + 16); ctx.shadowColor = "transparent";
+      photo(P, c, b.x, b.y, b.w, ph);
+      // 写真の角どめ
+      ctx.fillStyle = css(T.c, .85); const k = Math.max(14, b.w * .14);
+      [[b.x - 8, b.y - 8, 1, 1], [b.x + b.w + 8, b.y - 8, -1, 1], [b.x - 8, b.y + ph + 8, 1, -1], [b.x + b.w + 8, b.y + ph + 8, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + k * sx, y); ctx.lineTo(x, y + k * sy); ctx.fill(); });
+      ctx.restore();
+      const role = roleOf(P, c), fs = Math.max(13, Math.min(26, b.w * .14));
+      label(ctx, c.name, b.x + b.w / 2, b.y + ph + 14 + fs * 1.2, b.w + 20, fs, 800, JP, "#2B2F38");
+      ctx.fillStyle = role ? css(T.dark) : "#9A958A"; ctx.font = `700 ${Math.max(10, fs * .62)}px ${role ? JP : NUM}`; ctx.textAlign = "center";
+      ctx.fillText(role || `No.${c.no}`, b.x + b.w / 2, b.y + ph + 14 + fs * 2.15); ctx.textAlign = "left";
+    });
+    footer(P, H - 76, "#2B2F38", css(T.dark));
+  }
+
+  const DRAW = [drawCyber, drawPop, drawWa, drawCinema, drawMagazine, drawAlbum];
+
+  async function draw(canvas, g, tpl, { noImage = false } = {}){
+    await U.fontsReady();
+    await Promise.race([document.fonts.load(`700 40px ${MIN}`).catch(() => {}), new Promise(r => setTimeout(r, 800))]);
+    const L = g.leader && g.members.includes(g.leader) ? g.leader : g.leader;
+    const subs = g.subList.map(x => x.c).filter((c, k, a) => c && c !== L && a.indexOf(c) === k);
+    const heads = [L, ...subs].filter(Boolean);
+    const members = [...heads, ...g.members.filter(c => !heads.includes(c)).sort((a, b) => a.no - b.no)];
+    const imgs = new Map(); let tainted = false;
+    if (!noImage) await Promise.all(members.map(async c => { const r = await U.getImg(c.image); if (r.img) { imgs.set(c, r.img); if (r.tainted) tainted = true; } }));
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, W, H); ctx.textBaseline = "alphabetic";
+    const P = { ctx, g, ki: g.ki, team: g.team, intro: g.intro || "", count: members.length, members, L, subs, T: colorOf(g), imgs, rnd: rng(g.ki * 2654435761) };
+    DRAW[tpl](P);
+    return { tainted };
+  }
+
+  /* --- 表示と保存 --- */
+  let idx = 0, tpl = 0, state = null;
+  const list = () => gens.filter(g => g.count);
+  function open(g){
+    const L = list(); idx = Math.max(0, L.indexOf(g)); tpl = templateOf(L[idx]);
+    if (!$("posterDlg").open) $("posterDlg").showModal();
+    render();
+  }
+  async function render(){
+    const g = list()[idx], def = templateOf(g);
+    $("psTitle").textContent = `${g.ki}期生${g.team ? "「" + g.team + "」" : ""}`;
+    $("psSub").textContent = `${g.count}人の集合ポスター`;
+    $("psNote").textContent = "";
+    $("psTpl").innerHTML = TEMPLATES.map((t, i) => `<button type="button" data-tpl="${i}" aria-pressed="${i === tpl}">${t.name}${i === def ? "<small>シートの設定</small>" : ""}</button>`).join("");
+    $("psPrev").disabled = $("psNext").disabled = list().length < 2;
+    $("psStage").classList.add("loading");
+    const my = state = { g, tpl };
+    const r = await draw($("psCanvas"), g, tpl);
+    if (state !== my) return;
+    my.tainted = r.tainted;
+    $("psStage").classList.remove("loading");
+  }
+  const fileName = s => `松電キャラクターズ_${s.g.ki}期生_${TEMPLATES[s.tpl].name}.png`;
+  async function blob(){
+    let cv = $("psCanvas");
+    if (state.tainted) {
+      cv = document.createElement("canvas");
+      await draw(cv, state.g, state.tpl, { noImage: true });
+      $("psNote").textContent = "画像のある場所が保存を許可していないため、イラストの代わりに頭文字を入れて保存しました。";
+    }
+    return new Promise(res => cv.toBlob(res, "image/png"));
+  }
+  async function save(){
+    const b = await blob(); if (!b) return;
+    const url = URL.createObjectURL(b), a = document.createElement("a");
+    a.href = url; a.download = fileName(state); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (!$("psNote").textContent) $("psNote").textContent = "画像を保存しました。";
+  }
+  async function share(){
+    const b = await blob(); if (!b) return;
+    try { await navigator.share({ files: [new File([b], fileName(state), { type: "image/png" })], title: `${state.g.ki}期生の集合ポスター` }); } catch (e) {}
+  }
+  function init(){
+    const canShare = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] })); } catch (e) { return false; } })();
+    $("psShare").hidden = !canShare;
+    $("psSave").onclick = save; $("psShare").onclick = share;
+    $("psClose").onclick = () => $("posterDlg").close();
+    $("psTpl").onclick = e => { const b = e.target.closest("[data-tpl]"); if (b) { tpl = +b.dataset.tpl; render(); } };
+    const step = d => { const L = list(); idx = (idx + d + L.length) % L.length; tpl = templateOf(L[idx]); render(); };
+    $("psPrev").onclick = () => step(-1); $("psNext").onclick = () => step(1);
+    $("posterDlg").addEventListener("click", e => { if (e.target === $("posterDlg")) $("posterDlg").close(); });
+    $("posterDlg").addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("psPrev").click(); if (e.key === "ArrowRight") $("psNext").click(); });
+  }
+  return { open, init, draw, templateOf, TEMPLATES };
 })();
 
 /* ===== ミニゲーム：麻雀（牌・計算・進行・CPU） ===== */
@@ -3857,6 +4647,8 @@ $("teams").addEventListener("click", e => {
   $("dName").focus({ preventScroll: true });
 });
 $("genPage").addEventListener("click", e => {
+  const pb = e.target.closest("[data-poster]");
+  if (pb) { const g = gens.find(x => x.key === pb.dataset.poster); if (g) PS.open(g); return; }
   const b = e.target.closest("[data-ctx]"); if (!b) return;
   view = ctx[b.dataset.ctx];
   if (!$("dlg").open) $("dlg").showModal();
@@ -3936,7 +4728,10 @@ $("dlg").addEventListener("keydown", e => {
 $("q").addEventListener("input", () => mode === "home" ? setMode("cards") : render());
 initMJ();
 TC.init();
+HW.init();
+PS.init();
 $("cardBtn").onclick = () => TC.open(view, cur);
+$("hwBtn").onclick = () => HW.open(view, cur);
 setMode(modeFromHash(), true);
 load();
 </script>
