@@ -1147,6 +1147,85 @@ dialog#posterDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14
   .ps-side{width:100%;max-width:560px}
   .gp-poster{margin-left:0;width:100%;justify-content:center}
 }
+
+/* ===================== 管理者ページ（暫定） ===================== */
+#adminPage{display:grid;gap:18px;padding-bottom:40px}
+#adminPage[hidden]{display:none}
+.adm-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:20px 22px;border:1px solid rgba(245,230,99,.35);border-radius:16px;
+  background:linear-gradient(135deg,rgba(245,230,99,.08),rgba(56,217,255,.04))}
+.adm-head h2{margin:2px 0 6px;font-size:26px}
+.adm-kicker{margin:0;font-family:var(--num);font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--volt)}
+.adm-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 22px;display:grid;gap:12px}
+.adm-card h3{margin:0;font-size:18px}
+.adm-note{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.adm-ok{margin:0;color:#6EE7A8;font-weight:700}
+.adm-warn{margin:0;color:#FFB443;font-weight:700}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0}
+.adm-stats div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(110,200,255,.04)}
+.adm-stats dt{font-size:12px;color:var(--muted);font-weight:700}
+.adm-stats dd{margin:2px 0 0;font-family:var(--num);font-size:26px;font-weight:700;color:var(--sky-deep)}
+.adm-stats dd small{font-size:13px;color:var(--muted)}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px}
+.adm-check{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.adm-check summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 14px;font-weight:700;font-size:14px;list-style:none}
+.adm-check summary::-webkit-details-marker{display:none}
+.adm-check summary b{margin-left:auto;font-family:var(--num);color:var(--muted)}
+.adm-tag{flex:none;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:rgba(110,200,255,.12);color:var(--sky-deep)}
+.adm-check.err .adm-tag{background:rgba(229,72,77,.18);color:#FF8B8F}
+.adm-check.warn .adm-tag{background:rgba(255,180,67,.16);color:#FFC46B}
+.adm-list{margin:0;padding:4px 14px 12px 32px;display:grid;gap:4px;font-size:13px;color:var(--ink);max-height:280px;overflow:auto}
+.adm-list small{color:var(--muted);word-break:break-all}
+.adm-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.adm-form label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.adm-form select{min-height:42px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px}
+.adm-prog{height:6px;border-radius:99px;background:rgba(110,200,255,.1);overflow:hidden}
+.adm-prog span{display:block;height:100%;width:var(--p,0%);background:var(--sky);transition:width .2s}
+.adm-lim{display:flex;flex-wrap:wrap;gap:8px}
+.adm-lim span{display:grid;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.adm-lim b{font-family:var(--num);font-size:18px;color:var(--ink)}
+.adm-tbl-wrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.adm-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.adm-tbl th{position:sticky;top:0;background:var(--surface);text-align:left;padding:8px 10px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.adm-tbl td{padding:6px 10px;border-bottom:1px solid rgba(110,200,255,.07)}
+.adm-tbl td:nth-child(1),.adm-tbl td:nth-child(3){font-family:var(--num);color:var(--muted)}
+.adm-tbl td:last-child{min-width:150px;font-family:var(--num)}
+.adm-bar{display:inline-block;vertical-align:middle;width:70px;height:6px;border-radius:9px;margin-right:8px;background:linear-gradient(90deg,var(--sky) var(--p),rgba(110,200,255,.12) var(--p))}
+.adm-toast{position:fixed;z-index:50;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;
+  background:#0C1729;border:1px solid var(--volt);color:var(--ink);border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.adm-toast.on{opacity:1;transform:translate(-50%,0)}
+dialog.adm-pw{border:0;padding:0;background:transparent;color:var(--ink);width:auto;max-width:none;border-radius:0;box-shadow:none;overflow:visible;margin:auto;inset:0;position:fixed;height:fit-content}
+dialog.adm-pw::backdrop{background:rgba(2,6,12,.8);backdrop-filter:blur(4px)}
+.adm-pw-box{box-sizing:border-box;margin:0 auto;display:grid;gap:12px;width:min(320px,88vw);padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#admPwBox{display:grid;gap:12px}
+.adm-pw-box h2{margin:0;font-size:18px}
+.adm-pw-box input{min-height:48px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;letter-spacing:.3em;padding:0 14px;text-align:center}
+.adm-pw-box input:focus{outline:2px solid var(--sky);outline-offset:2px}
+.adm-pw-msg{margin:0;min-height:1.4em;font-size:13px;color:#FF8B8F}
+.adm-pw-box .adm-actions{justify-content:flex-end}
+.shake{animation:admShake .35s}
+@keyframes admShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.adm-grow{flex:1 1 280px}
+.adm-grow select{width:100%}
+.adm-crop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.adm-frames{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.adm-frames figure{margin:0;display:grid;gap:6px;justify-items:center}
+.adm-frames figcaption{font-size:11px;color:var(--muted);font-weight:700}
+.adm-frame{overflow:hidden;border-radius:10px;border:1px solid var(--line-strong);background:radial-gradient(ellipse at 50% 35%,#16345A,#07101D 75%)}
+.adm-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.adm-sliders{display:grid;gap:14px}
+.adm-sliders label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}
+.adm-sliders output{font-family:var(--num);color:var(--sky-deep);margin-left:6px}
+.adm-sliders small{font-weight:500;color:var(--muted);font-size:11px}
+.adm-sliders input[type=range]{width:100%;accent-color:var(--sky);min-height:28px}
+.adm-out{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(245,230,99,.4);border-radius:12px;background:rgba(245,230,99,.06)}
+.adm-out span{font-size:12px;font-weight:700;color:var(--muted)}
+.adm-out code{font-family:var(--num);font-size:22px;font-weight:700;color:var(--volt);letter-spacing:.04em}
+.adm-out .btn-primary{margin-left:auto}
+.adm-note code{font-family:var(--num);color:var(--ink)}
+@media (max-width:820px){.adm-crop{grid-template-columns:1fr}}
+@media (max-width:620px){.adm-card,.adm-head{padding:16px}.adm-form label{flex:1 1 40%}}
+.pf-visual{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -1228,6 +1307,7 @@ dialog#posterDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14
   </section>
   <section class="article" id="articlePage" hidden></section>
   <section class="genpage" id="genPage" hidden></section>
+  <section id="adminPage" hidden></section>
   <section id="gamesPage" hidden>
     <div id="gamesBody"></div>
   </section>
@@ -1301,6 +1381,15 @@ dialog#posterDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14
   </div>
 </dialog>
 
+<dialog id="admPw" class="adm-pw" aria-labelledby="admPwTitle">
+  <form id="admPwForm" class="adm-pw-box" autocomplete="off"><div id="admPwBox">
+    <h2 id="admPwTitle">パスワード</h2>
+    <input id="admPwIn" type="password" inputmode="numeric" autocomplete="off" aria-label="パスワード" maxlength="32">
+    <p class="adm-pw-msg" id="admPwMsg" role="alert"></p>
+    <div class="adm-actions"><button class="btn-ghost" type="button" id="admPwCancel">やめる</button><button class="btn-primary" type="submit">入る</button></div>
+  </div></form>
+</dialog>
+
 <dialog id="hwDlg" aria-labelledby="hwTitle">
   <button class="pf-close" id="hwClose" type="button" aria-label="手書きプロフを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="hw-scroll" id="hwScroll"><article class="hw-paper" id="hwPaper"></article></div>
@@ -1351,7 +1440,7 @@ dialog#posterDlg::backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(14
 
 <script>
 // ▼ Apps Script を「ウェブアプリ」としてデプロイしたときのURL（最後が /exec）に置き換えてください
-const API_URL = "https://script.google.com/macros/s/AKfycbz-HuSAlKMkI8kkEpf2r6ChJuSYQOYH95GAkqDAcPN3ZL_eOiaQ5nVbSDOZ_jWmNPugvA/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbz-8bRIsLBqXQGNb5QwxPPl3-BSBwj1NxCJiNwtavCQ5Kovm2NVhrMLVFbEnY-DbsCqTQ/exec";
 
 const STAT_NAMES = ["体力","パワー","ガード","コミュ力","学力"];
 const METRICS = [
@@ -1366,11 +1455,31 @@ const M = Object.fromEntries(METRICS.map(m => [m.key, m]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const initial = c => Array.from(c.name.split(" ")[1] || c.name)[0] || "?";
+/* 画像の位置補正：メンバー表のZ列に「横,縦,拡大」（どれも%）。例「35,0,110」
+   横 0=左端 50=中央 100=右端、縦 0=上端 100=下端、拡大 100=そのまま（50〜300）。空欄なら 横50・縦0・拡大100 */
+const clampN = (v, a, b, d) => isFinite(v) ? Math.max(a, Math.min(b, v)) : d;
+function parseCrop(s){
+  const n = String(s == null ? "" : s).replace(/[０-９．－]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).split(/[,，、\s\/]+/).filter(Boolean).map(Number);
+  if (!n.length || n.every(v => !isFinite(v))) return null;
+  return { x: clampN(n[0], 0, 100, 50), y: clampN(n[1], 0, 100, 0), z: clampN(n[2], 50, 300, 100) };
+}
+const cropCss = c => {
+  const v = c && c.cropV; if (!v) return "";
+  return ` style="object-position:${v.x}% ${v.y}%;transform:scale(${v.z / 100});transform-origin:${v.x}% ${v.y}%"`;
+};
+// キャンバスに描くとき（トレカ・ポスター）も同じ位置補正を使う。defY は補正がないときの縦位置（0〜1）
+function drawCrop(ctx, img, c, x, y, w, h, defY = 0){
+  const v = c && c.cropV, X = v ? v.x / 100 : .5, Y = v ? v.y / 100 : defY, Z = v ? v.z / 100 : 1;
+  const s = Math.max(w / img.width, h / img.height), dw = img.width * s, dh = img.height * s;
+  const L = x + (w - dw) * X, T = y + (h - dh) * Y, px = x + w * X, py = y + h * Y;
+  ctx.drawImage(img, px + (L - px) * Z, py + (T - py) * Z, dw * Z, dh * Z);
+}
 const pic = c => c.image
-  ? `<img src="${esc(c.image)}" alt="" loading="lazy" data-fallback="${esc(initial(c))}">`
+  ? `<img src="${esc(c.image)}" alt="" loading="lazy" data-fallback="${esc(initial(c))}"${cropCss(c)}>`
   : `<span class="initial" aria-hidden="true">${esc(initial(c))}</span>`;
 const txt = s => s ? `<p>${esc(s)}</p>` : `<p class="blank">未登録</p>`;
 
+let lastData = null, lastLoad = null, hwUnmatched = [];
 let chars = [], gens = [], teamGroups = [], news = [], view = [], maxOf = {}, radarMax = 2000, cur = 0, mode = "home", rankKey = "total";
 
 /* 並び順 */
@@ -1395,14 +1504,17 @@ function setStatus(msg, isError){
   $("statusMsg").textContent = msg || "";
   $("retry").hidden = !isError;
 }
-async function load(){
+async function load(fresh){
   setStatus("データを読み込んでいます…");
   try {
     if (!/^https:\/\//.test(API_URL)) throw new Error("index.html の API_URL に、Apps Script のウェブアプリのURLを設定してください。");
-    const res = await fetch(API_URL);
+    const t0 = performance.now();
+    // fresh：管理者ページの「最新データを取り直す」。Apps Script のキャッシュを使わずに読む
+    const res = await fetch(fresh ? API_URL + (API_URL.includes("?") ? "&" : "?") + "nocache=1&t=" + Date.now() : API_URL);
     if (!res.ok) throw new Error(`データを取得できませんでした（HTTP ${res.status}）。少し待ってから再読み込みしてください。`);
     const json = await res.json();
     if (json.error) throw new Error("スプレッドシートを読み取れませんでした: " + json.error);
+    lastData = json; lastLoad = { at: new Date(), ms: Math.round(performance.now() - t0), fresh: !!fresh };
     build(json.characters || [], json.generations || [], json.news || [], json.teams || [], json.handwriting || []);
     setStatus("");
   } catch (e) {
@@ -1419,7 +1531,7 @@ function build(list, genList, newsList, teamList, hwList){
     let age = today.getFullYear() - c.year;
     if (today.getMonth() + 1 < c.month || (today.getMonth() + 1 === c.month && today.getDate() < c.day)) age--;
     const next = nextBirthday(c);
-    return { ...c, age, sum5: c.stats.reduce((a, b) => a + b, 0), ranks: {},
+    return { ...c, age, sum5: c.stats.reduce((a, b) => a + b, 0), ranks: {}, cropV: parseCrop(c.crop),
       nextBday: next, daysUntil: next ? Math.round((next - todayMidnight()) / 86400000) : null, turning: next ? next.getFullYear() - c.year : null };
   });
   // 各項目の順位（同じ値は同順位）
@@ -1436,9 +1548,10 @@ function build(list, genList, newsList, teamList, hwList){
   buildTeams(teamList);
   // 手書きプロフ（番号か名前でキャラに結びつける）
   chars.forEach(c => c.hw = null);
+  hwUnmatched = [];
   (hwList || []).forEach(h => {
     const c = (h.no && chars.find(x => x.no === h.no)) || (h.name && chars.find(x => norm(x.name) === norm(h.name)));
-    if (c) c.hw = h;
+    if (c) c.hw = h; else hwUnmatched.push(h);
   });
   const keepKi = $("ki").value, keepTeam = $("team").value;
   $("ki").innerHTML = `<option value="">すべての期</option>` +
@@ -1965,8 +2078,7 @@ const TC = (() => {
     const bg = ctx.createRadialGradient(px + pw / 2, py + ph * .4, 20, px + pw / 2, py + ph * .4, ph * .8);
     bg.addColorStop(0, "#1A4170"); bg.addColorStop(1, "#060D1A"); ctx.fillStyle = bg; ctx.fillRect(px, py, pw, ph);
     if (img) {
-      const s = Math.max(pw / img.width, ph / img.height), dw = img.width * s, dh = img.height * s;
-      ctx.drawImage(img, px + (pw - dw) / 2, py, dw, dh);   // 上を基準に合わせる
+      drawCrop(ctx, img, c, px, py, pw, ph, 0);   // 上を基準に合わせる（位置補正があればそれに従う）
     } else {
       ctx.fillStyle = "#8EEBFF"; ctx.shadowColor = "rgba(56,217,255,.8)"; ctx.shadowBlur = 40;
       ctx.font = `800 300px ${JP}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -2172,8 +2284,7 @@ const PS = (() => {
     const ctx = P.ctx, im = P.imgs.get(c);
     ctx.save(); shapePath(ctx, shape, x, y, w, h, r); ctx.clip();
     if (im) {
-      const s = Math.max(w / im.width, h / im.height), dw = im.width * s, dh = im.height * s;
-      ctx.drawImage(im, x + (w - dw) / 2, y - (dh - h) * focus, dw, dh);
+      drawCrop(ctx, im, c, x, y, w, h, focus);
     } else {
       ctx.fillStyle = bg || U.grad(ctx, x, y, x + w, y + h, [css(P.T.light), css(P.T.c), css(P.T.dark)]); ctx.fillRect(x, y, w, h);
       ctx.fillStyle = ink; ctx.globalAlpha = .9; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -2644,12 +2755,12 @@ const PS = (() => {
 /* ===== ミニゲーム：麻雀（牌・計算・進行・CPU） ===== */
 const MJ = (() => {
   // 牌の種類 0-8:萬子 9-17:筒子 18-26:索子 27東 28南 29西 30北 31白 32發 33中
-  // 牌そのもの（id）= 種類 * 8 + 何枚目か（ネタモードでは同じ牌が最大8枚）。赤ドラは5萬・5筒・5索の0枚目
-  const kindOf = t => t >> 3;
+  // 牌そのもの（id）= 種類 * 16 + 何枚目か（ネタモードでは同じ牌が最大12枚）。赤ドラは5萬・5筒・5索の0枚目
+  const kindOf = t => t >> 4;
   const isHonor = k => k >= 27;
   const isTerm = k => k < 27 && (k % 9 === 0 || k % 9 === 8);
   const isYao = k => isHonor(k) || isTerm(k);
-  const isRed = t => (t & 7) === 0 && (t >> 3 === 4 || t >> 3 === 13 || t >> 3 === 22);
+  const isRed = t => (t & 15) === 0 && (t >> 4 === 4 || t >> 4 === 13 || t >> 4 === 22) && !(G && (G.souzu || G.yaochu));
   const WIND = ["東", "南", "西", "北"];
   const SUIT = ["萬", "筒", "索"];
   const HONOR = ["東", "南", "西", "北", "白", "發", "中"];
@@ -2661,7 +2772,7 @@ const MJ = (() => {
   /* --- 向聴数 --- */
   const memo = new Map();
   function groupOpts(arr, honor){
-    const key = (honor ? "h" : "s") + arr.join("");
+    const key = (honor ? "h" : "s") + arr.join(",");
     const hit = memo.get(key); if (hit) return hit;
     const set = new Set(), a = arr.slice(), n = a.length;
     (function dfs(i, m, t, p){
@@ -2770,6 +2881,11 @@ const MJ = (() => {
   /* I = { closed:34配列（和了牌込み）, melds:[{type,kind}], win:種類, tsumo, seatWind, roundWind,
          riichi, doubleRiichi, ippatsu, haitei, houtei, rinshan, chankan, tenhou, chiihou,
          dora, ura, aka, nuki }  → 和了できないか役がなければ null */
+  /* 一九字牌のみ・翻数バランス調整（試験的）：出やすい役を下げ、作りにくくなった役を上げる */
+  const BAL = () => !!(G && G.yaochu && G.balance);
+  const BAL_HAN = { "混老頭": 1, "対々和": 1, "七対子": 1, "三暗刻": 1, "小三元": 1 };      // 通常役の翻数の変更
+  const BAL_DOWN = { "国士無双": 5, "字一色": 5, "四暗刻": 6, "大三元": 6 };              // 役満 → 通常役（翻数）
+  const splitYm = list => [list.filter(([n]) => !(n in BAL_DOWN)), list.filter(([n]) => n in BAL_DOWN).map(([n]) => [n, BAL_DOWN[n]])];
   function evaluate(I){
     const c = I.closed, melds = I.melds, w = I.win, nm = melds.length;
     const menzen = melds.every(m => m.type === "ankan");
@@ -2780,8 +2896,8 @@ const MJ = (() => {
     const flush = (yaku, mz) => {
       const suits = new Set(kinds.filter(k => k < 27).map(k => Math.floor(k / 9)));
       const honors = kinds.some(isHonor);
-      if (suits.size === 1 && !honors) yaku.push(["清一色", mz ? 6 : 5]);
-      else if (suits.size === 1 && honors) yaku.push(["混一色", mz ? 3 : 2]);
+      if (suits.size === 1 && !honors) { if (!(G && G.souzu)) yaku.push(["清一色", mz ? 6 : 5]); }   // 索子のみモードでは清一色なし
+      else if (suits.size === 1 && honors) yaku.push(["混一色", BAL() ? (mz ? 2 : 1) : (mz ? 3 : 2)]);
     };
     const sit = [];
     if (I.doubleRiichi) sit.push(["ダブル立直", 2]); else if (I.riichi) sit.push(["立直", 1]);
@@ -2798,6 +2914,7 @@ const MJ = (() => {
     if (kinds.every(isTerm)) ym.push(["清老頭", 1]);
     if (kinds.every(k => [19, 20, 21, 23, 25, 32].includes(k))) ym.push(["緑一色", 1]);
     if (all[31] >= 3 && all[32] >= 3 && all[33] >= 3) ym.push(["大三元", 1]);
+    if (BAL() && kinds.every(k => k < 27) && new Set(kinds.map(k => Math.floor(k / 9))).size === 1) ym.push(["清一色", 1]);   // 調整版：清一色は役満
     const wt = [27, 28, 29, 30].filter(k => all[k] >= 3).length, wp = [27, 28, 29, 30].filter(k => all[k] === 2).length;
     if (wt === 4) ym.push(["大四喜", 2]); else if (wt === 3 && wp === 1) ym.push(["小四喜", 1]);
     if (melds.filter(m => m.type.endsWith("kan")).length === 4) ym.push(["四槓子", 1]);
@@ -2824,6 +2941,7 @@ const MJ = (() => {
       return { yaku: list.map(([nme, v]) => [nme, v > 1 ? "ダブル役満" : "役満"]), han: 13 * n, fu: 0, yakuman: n, base: 8000 * n, label: limitName(0, 0, n) };
     };
     const normalResult = (yaku, fu) => {
+      if (BAL()) yaku = yaku.map(([n, v]) => [n, BAL_HAN[n] ?? v]);
       const han = yaku.reduce((a, [, v]) => a + v, 0);
       if (!han) return null;
       const all2 = yaku.concat(extras());
@@ -2836,10 +2954,22 @@ const MJ = (() => {
     if (nm === 0 && isKokushi(c)) shapes.push({ type: "13" });
     if (!shapes.length) return null;
     for (const sh of shapes) {
-      if (sh.type === "13") { consider(yakumanResult(ym.concat([["国士無双", 1]]))); continue; }
+      if (sh.type === "13") {
+        const list = ym.concat([["国士無双", 1]]);
+        if (!BAL()) { consider(yakumanResult(list)); continue; }
+        const [keep, down] = splitYm(list);
+        consider(keep.length ? yakumanResult(keep) : normalResult(sit.concat(down), 30));
+        continue;
+      }
       if (sh.type === "7") {
-        if (ym.length) { consider(yakumanResult(ym)); continue; }
-        const yaku = sit.slice(); yaku.push(["七対子", 2]);
+        let down7 = [];
+        if (ym.length) {
+          if (!BAL()) { consider(yakumanResult(ym)); continue; }
+          const [keep, down] = splitYm(ym);
+          if (keep.length) { consider(yakumanResult(keep)); continue; }
+          down7 = down;
+        }
+        const yaku = sit.concat(down7); yaku.push(["七対子", 2]);
         if (kinds.every(k => !isYao(k))) yaku.push(["断幺九", 1]);
         if (kinds.every(isYao)) yaku.push(["混老頭", 2]);
         flush(yaku, true);
@@ -2866,8 +2996,14 @@ const MJ = (() => {
         const ankou = tris.filter(x => x.closed).length;
         const yman = ym.slice();
         if (menzen && ankou === 4) yman.push(["四暗刻", 1]);
-        if (yman.length) { consider(yakumanResult(yman)); continue; }
-        const yaku = sit.slice(), pk = sh.pair;
+        let downS = [];
+        if (yman.length) {
+          if (!BAL()) { consider(yakumanResult(yman)); continue; }
+          const [keep, down] = splitYm(yman);
+          if (keep.length) { consider(yakumanResult(keep)); continue; }
+          downS = down;
+        }
+        const yaku = sit.concat(downS), pk = sh.pair;
         const yakuhaiPair = isDragon(pk) || pk === I.seatWind || pk === I.roundWind;
         const pinfu = menzen && seqs.length === 4 && !yakuhaiPair && role.kind === "ryanmen";
         if (pinfu) yaku.push(["平和", 1]);
@@ -2930,15 +3066,15 @@ const MJ = (() => {
     hooks = hk;
     const n = opt.players.length;
     G = {
-      gen: Math.random(), n, yaochu: !!opt.yaochu, sanma: n === 3 && !opt.yaochu, length: opt.length || "east",
-      copies: opt.yaochu ? (n === 2 ? 4 : 8) : 4,
+      gen: Math.random(), n, yaochu: !!opt.yaochu, souzu: !!opt.souzu, balance: !!opt.yaochu && !!opt.balance, sanma: n === 3 && !opt.yaochu && !opt.souzu, length: opt.length || "east",
+      copies: opt.yaochu ? (n === 2 ? 4 : 8) : opt.souzu ? 12 : 4,
       startDealer: Math.floor(Math.random() * n),
       wind: 0, kyoku: 0, honba: 0, sticks: 0, handNo: 0, over: false,
       noCallPrompt: !!opt.noCallPrompt, speed: opt.speed || 1,
       players: opt.players.map((p, i) => ({ ...p, seat: i, points: n === 3 ? 35000 : 25000, hand: [], melds: [], river: [], nuki: [], waits: [], riichi: 0, drawn: null })),
       log: []
     };
-    G.kinds = []; for (let k = 0; k < 34; k++) if (G.yaochu ? isYao(k) : !(G.sanma && k >= 1 && k <= 7)) G.kinds.push(k);
+    G.kinds = []; for (let k = 0; k < 34; k++) if (G.yaochu ? isYao(k) : G.souzu ? k >= 18 && k <= 26 : !(G.sanma && k >= 1 && k <= 7)) G.kinds.push(k);
     return G;
   }
   const dealerSeat = () => (G.startDealer + G.kyoku) % G.n;
@@ -2948,7 +3084,7 @@ const MJ = (() => {
 
   function setupHand(){
     const n = G.n, tiles = [];
-    for (const k of G.kinds) for (let i = 0; i < G.copies; i++) tiles.push(k * 8 + i);
+    for (const k of G.kinds) for (let i = 0; i < G.copies; i++) tiles.push(k * 16 + i);
     for (let i = tiles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
     const dead = tiles.splice(0, 14);
     H = {
@@ -3005,7 +3141,7 @@ const MJ = (() => {
       rinshan: !!ctx.rinshan, chankan: !!ctx.chankan,
       tenhou: ctx.tsumo && H.firstGo && p.firstTurn && seat === dealerSeat(),
       chiihou: ctx.tsumo && H.firstGo && p.firstTurn && seat !== dealerSeat(),
-      dora: cntIn(every, dk) + cntIn(p.nuki, dk), ura: p.riichi ? cntIn(every, uk) + cntIn(p.nuki, uk) : 0,
+      dora: cntIn(every, dk) + cntIn(p.nuki, dk), ura: p.riichi && !G.balance ? cntIn(every, uk) + cntIn(p.nuki, uk) : 0,   // 調整版は裏ドラなし
       aka: every.filter(isRed).length, nuki: p.nuki.length
     };
     const r = evaluate(I);
@@ -3407,7 +3543,7 @@ const MJ = (() => {
       const s = (seat + i) % G.n, q = G.players[s];
       if (q.riichi) continue;
       const c = counts(q.hand), o = { pon: c[k] >= 2, minkan: c[k] >= 3 && H.kans < 4, chi: [] };
-      if (!G.sanma && i === 1 && k < 27) {
+      if (!G.sanma && !G.souzu && i === 1 && k < 27) {
         const n = k % 9;
         const has = x => x >= 0 && x < 27 && Math.floor(x / 9) === Math.floor(k / 9) && c[x] > 0;
         if (n >= 2 && has(k - 2) && has(k - 1)) o.chi.push([k - 2, k - 1]);
@@ -3446,7 +3582,7 @@ const MJ = (() => {
     const res = {
       type: from === null ? "tsumo" : "ron", seat, from, info, delta, before, sticks,
       hand: info.tiles, melds: p.melds, nuki: p.nuki,
-      dora: H.doraInd.slice(0, H.doraShown), ura: p.riichi ? H.uraInd.slice(0, H.doraShown) : [],
+      dora: H.doraInd.slice(0, H.doraShown), ura: p.riichi && !G.balance ? H.uraInd.slice(0, H.doraShown) : [],
       points: delta[seat] - sticks, renchan: isDealer,
       handPoints: delta[seat] - sticks - G.honba * (from === null ? 100 * (n - 1) : 300)   // 本場を除いた点数
     };
@@ -3652,9 +3788,14 @@ const SPEAKER = on => on
   ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>'
   : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
 
-const mjSet = Object.assign({ n: 4, mode: "normal", length: "east", speed: "normal", noCall: false, opp: [] }, store.get("mj_setup", {}));
-// モードと人数の組み合わせをそろえる（通常は4人・3人、一九字牌のみは2人・3人）
-const fixMode = () => { if (mjSet.mode === "yaochu") { if (mjSet.n === 4) mjSet.n = 3; } else { mjSet.mode = "normal"; if (mjSet.n === 2) mjSet.n = 4; } };
+const mjSet = Object.assign({ n: 4, mode: "normal", balance: "off", length: "east", speed: "normal", noCall: false, opp: [] }, store.get("mj_setup", {}));
+// モードと人数の組み合わせをそろえる（通常は4人・3人、一九字牌のみは2人・3人、索子のみは3人だけ）
+const fixMode = () => {
+  if (mjSet.mode === "yaochu") { if (mjSet.n === 4) mjSet.n = 3; }
+  else if (mjSet.mode === "souzu") mjSet.n = 3;
+  else { mjSet.mode = "normal"; if (mjSet.n === 2) mjSet.n = 4; }
+};
+const mjModeLabel = G => G.yaochu ? (G.balance ? "・一九字牌のみ（調整版）" : "・一九字牌のみ") : G.souzu ? "・索子のみ" : "";
 fixMode();
 const ui = { pending: null, sel: null, riichiMode: false, bubbles: {}, overlay: null, quitArm: false, error: "", startedWith: null };
 
@@ -3708,7 +3849,7 @@ const tileEl = (t, cls = "", attrs = "") => {
   const k = MJ.kindOf(t), red = MJ.isRed(t);
   return `<span class="tl ${red ? "red " : ""}${cls}" ${attrs} title="${MJ.tileName(t)}"><svg viewBox="0 0 60 80" aria-hidden="true"><use href="#mj${k}${red ? "r" : ""}"/></svg></span>`;
 };
-const kindTile = (k, cls = "") => tileEl(k * 8 + 1, cls);
+const kindTile = (k, cls = "") => tileEl(k * 16 + 1, cls);
 
 /* --- 対局の準備 --- */
 const charByNo = no => chars.find(c => c.no === no) || null;
@@ -3752,12 +3893,15 @@ function renderGames(){
       <div class="gc-body">
         <h3>麻雀</h3>
         <p class="gc-desc">松電キャラクターズのメンバーたちとCPU対局ができる麻雀です。リーチ・ポン・チー・カン、役と点数計算に対応しています。</p>
-        ${running ? `<div class="gc-resume"><span>対局中のゲームがあります（${MJ.G.n}人麻雀${MJ.G.yaochu ? "・一九字牌のみ" : ""}）</span><button class="btn-primary" type="button" data-mj="resume">対局を続ける</button></div>` : ""}
+        ${running ? `<div class="gc-resume"><span>対局中のゲームがあります（${MJ.G.n}人麻雀${mjModeLabel(MJ.G)}）</span><button class="btn-primary" type="button" data-mj="resume">対局を続ける</button></div>` : ""}
         <div class="setup">
-          <div class="setup-row"><span class="setup-lbl">モード</span>${seg("モード", "mode", [["normal", "通常"], ["yaochu", "一九字牌のみ（ネタ）"]])}</div>
-          <div class="setup-row"><span class="setup-lbl">人数</span>${mjSet.mode === "yaochu"
+          <div class="setup-row"><span class="setup-lbl">モード</span>${seg("モード", "mode", [["normal", "通常"], ["yaochu", "一九字牌のみ（ネタ）"], ["souzu", "索子のみ（ネタ）"]])}</div>
+          <div class="setup-row"><span class="setup-lbl">人数</span>${mjSet.mode === "souzu"
+            ? seg("人数", "n", [[3, "3人（各12枚）"]])
+            : mjSet.mode === "yaochu"
             ? seg("人数", "n", [[2, "2人（各4枚）"], [3, "3人（各8枚）"]])
             : seg("人数", "n", [[4, "4人麻雀"], [3, "3人麻雀"]])}</div>
+          ${mjSet.mode === "yaochu" ? `<div class="setup-row"><span class="setup-lbl">翻数</span>${seg("翻数", "balance", [["off", "そのまま"], ["on", "バランス調整（試験的）"]])}</div>` : ""}
           <div class="setup-row"><span class="setup-lbl">長さ</span>${seg("長さ", "length", [["east", "東風戦"], ["south", "半荘戦"]])}</div>
           <div class="setup-row"><span class="setup-lbl">CPUの速さ</span>${seg("CPUの速さ", "speed", [["normal", "ふつう"], ["fast", "はやい"]])}</div>
           <label class="setup-check"><input type="checkbox" id="mjSound"${SFX.on ? " checked" : ""}>効果音を鳴らす</label>
@@ -3770,8 +3914,10 @@ function renderGames(){
             <button class="btn-ghost" type="button" data-mj="shuffle">相手をシャッフル</button>
             <button class="btn-primary big" type="button" data-mj="start">${running ? "新しく対局を始める" : "対局を始める"}</button>
           </div>
-          <p class="setup-note">${mjSet.mode === "yaochu"
-            ? `ネタモード：使う牌は一・九の数牌と字牌の13種類だけ。${mjSet.n === 2 ? "2人対局で各4枚（52枚）" : "3人対局で各8枚（104枚）"}、赤ドラ・抜きドラ・チーなし。順子が作れないので、ポン・七対子・国士無双がカギになります。`
+          <p class="setup-note">${mjSet.mode === "souzu"
+            ? "ネタモード（3人対局のみ）：使う牌は一索〜九索の9種類だけで、各12枚（108枚）。赤ドラ・抜きドラ・チーなし、ツモ損あり、35,000点持ち。このモードでは清一色は役になりません（全部索子なので）。役なしでは上がれないので、立直・断幺九・一気通貫・対々和などで役を作りましょう。緑一色や九蓮宝燈は狙いやすくなります。"
+            : mjSet.mode === "yaochu"
+            ? `ネタモード：使う牌は一・九の数牌と字牌の13種類だけ。${mjSet.n === 2 ? "2人対局で各4枚（52枚）" : "3人対局で各8枚（104枚）"}、赤ドラ・抜きドラ・チーなし。順子が作れないので、ポン・七対子・国士無双がカギになります。${mjSet.balance === "on" ? "【バランス調整（試験的）】国士無双→5翻、字一色→5翻、四暗刻・大三元→6翻（役満ではなくなる）。清一色→役満。混老頭・対々和・七対子・三暗刻・小三元→1翻、混一色→2翻（鳴き1翻）。裏ドラなし。" : ""}`
             : mjSet.n === 3 ? "3人麻雀：2萬〜8萬なし・チーなし・北は抜きドラ（手番で「北」ボタン）・ツモ損あり、35,000点持ち。" : "4人麻雀：赤ドラ3枚・喰いタンあり、25,000点持ち。"}CPUの強さ（★1 初心者〜★5 達人）はキャラクターのIQで決まります。</p>
         </div>
       </div>
@@ -3786,7 +3932,7 @@ function startMJ(){
   const players = [{ name: "あなた", human: true, char: null }].concat(mjSet.opp.map(no => {
     const c = charByNo(no); return { name: c.name, char: c, human: false, level: iqLevel(c) };
   }));
-  MJ.newGame({ players, length: mjSet.length, noCallPrompt: mjSet.noCall, yaochu: mjSet.mode === "yaochu" }, mjHooks);
+  MJ.newGame({ players, length: mjSet.length, noCallPrompt: mjSet.noCall, yaochu: mjSet.mode === "yaochu", balance: mjSet.mode === "yaochu" && mjSet.balance === "on", souzu: mjSet.mode === "souzu" }, mjHooks);
   setMode("mahjong");
   MJ.run();
 }
@@ -3976,7 +4122,7 @@ function renderMJ(){
   root.innerHTML = `
     <div class="mj-bar">
       <button class="more" type="button" data-mj="setup">← ミニゲーム</button>
-      <span class="mj-title">${G.n}人麻雀・${G.length === "south" ? "半荘戦" : "東風戦"}${G.yaochu ? "・一九字牌のみ" : ""}</span>
+      <span class="mj-title">${G.n}人麻雀・${G.length === "south" ? "半荘戦" : "東風戦"}${mjModeLabel(G)}</span>
       <button class="btn-ghost sm snd" type="button" data-mj="sound" aria-pressed="${SFX.on}" aria-label="音 ${SFX.on ? "オン" : "オフ"}" title="効果音と読み上げ">${SPEAKER(SFX.on)}<span>音${SFX.on ? "オン" : "オフ"}</span></button>
       <button class="btn-ghost sm" type="button" data-mj="quit">${ui.quitArm ? "本当にやめる" : "対局をやめる"}</button>
     </div>
@@ -4353,7 +4499,7 @@ const PAGE = {
   cards: ["メンバー", "全メンバーのプロフィールと能力値"], rank: ["ランキング", "能力値ごとの順位"],
   gen: ["期", "期ごとのリーダー・メンバー・平均データ"], genDetail: ["期", ""], team: ["所属", "所属ごとのメンバーとデータ"], teamDetail: ["所属", ""],
   bday: ["誕生日", "もうすぐ誕生日のメンバーと誕生日カレンダー"], news: ["ニュース", "松電キャラクターズからのお知らせ"], article: ["ニュース", ""],
-  games: ["ゲーム", "メンバーたちと遊べるミニゲーム"]
+  games: ["ゲーム", "メンバーたちと遊べるミニゲーム"], admin: ["管理者ページ", "データの確認とテスト用の道具（暫定）"]
 };
 let heroWall = [];
 function renderHero(){
@@ -4393,7 +4539,8 @@ function render(){
   const isRank = mode === "rank", isGen = mode === "gen", isBday = mode === "bday", isHome = mode === "home";
   const isNews = mode === "news", isArticle = mode === "article", isGenDetail = mode === "genDetail";
   const isTeam = mode === "team", isTeamDetail = mode === "teamDetail";
-  const isGames = mode === "games", isMJ = mode === "mahjong";
+  const isGames = mode === "games", isMJ = mode === "mahjong", isAdmin = mode === "admin";
+  $("adminPage").hidden = !isAdmin;
   $("gamesPage").hidden = !isGames;
   $("mjPage").hidden = !isMJ;
   $("teams").hidden = !isTeam;
@@ -4410,8 +4557,9 @@ function render(){
   $("sort").hidden = mode !== "cards";
   $("ki").hidden = $("team").hidden = !(mode === "cards" || isRank);
   $("genSort").hidden = !isGen;
-  $("q").hidden = isGen || isBday || isNews || isArticle || isGenDetail || isTeam || isTeamDetail || isGames || isMJ;
+  $("q").hidden = isGen || isBday || isNews || isArticle || isGenDetail || isTeam || isTeamDetail || isGames || isMJ || isAdmin;
 
+  if (isAdmin) { $("empty").hidden = true; $("count").textContent = ""; ADM.render(); return; }
   if (isGames) { $("empty").hidden = true; renderGames(); return; }
   if (isMJ) { $("empty").hidden = true; renderMJ(); return; }
 
@@ -4517,7 +4665,7 @@ function show(i){
   cur = (i + view.length) % view.length;
   const c = view[cur], roma = romaOf(c);
   const rankCls = k => c.ranks[k] <= 3 ? " top" : "";
-  $("dImg").innerHTML = c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" data-fallback="${esc(initial(c))}">` : `<span class="initial">${esc(initial(c))}</span>`;
+  $("dImg").innerHTML = c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" data-fallback="${esc(initial(c))}"${cropCss(c)}>` : `<span class="initial">${esc(initial(c))}</span>`;
   $("dNum").innerHTML = `<small>MEMBER No.</small>${c.no}`;
   $("dCap").innerHTML = `${roma ? `<div class="pf-roma">${esc(roma).replace(" ", "<br>")}</div>` : ""}<div class="pf-gen">${c.ki}期生${c.genTeam ? "「" + esc(c.genTeam) + "」" : ""}</div>`;
   $("dTags").innerHTML = `<span class="tag ki">${c.ki}期生${c.genTeam ? "「" + esc(c.genTeam) + "」" : ""}</span>${c.team ? `<span class="tag team">${esc(c.teamGroup ? c.teamGroup.name : c.team)}</span>` : ""}${c.isLeader ? `<span class="tag lead">リーダー</span>` : ""}${c.isSub ? `<span class="tag subl">サブリーダー</span>` : ""}`;
@@ -4572,7 +4720,7 @@ const openAt = e => {
 $("grid").addEventListener("click", openAt);
 $("ranking").addEventListener("click", openAt);
 // URLの末尾（#zukan など）で画面を切り替え・ブックマークできるようにする
-const HASH = { home: "home", cards: "zukan", rank: "ranking", gen: "generations", team: "teams", bday: "birthday", games: "games", mahjong: "mahjong", news: "news" };
+const HASH = { home: "home", cards: "zukan", rank: "ranking", gen: "generations", team: "teams", bday: "birthday", games: "games", mahjong: "mahjong", news: "news", admin: "admin" };
 const hashFor = m => m === "article" ? "news-" + curNewsId : m === "genDetail" ? "gen-" + curGenKi : m === "teamDetail" ? "team-" + curTeamKey : HASH[m];
 const modeFromHash = () => {
   const m = location.hash.match(/^#news-([0-9a-z]+)$/);
@@ -4581,7 +4729,9 @@ const modeFromHash = () => {
   if (gm) { curGenKi = +gm[1]; return "genDetail"; }
   const tm = location.hash.match(/^#team-([0-9A-Za-z_-]+)$/);
   if (tm) { curTeamKey = tm[1]; return "teamDetail"; }
-  return Object.keys(HASH).find(k => "#" + HASH[k] === location.hash) || "home";
+  const k = Object.keys(HASH).find(k => "#" + HASH[k] === location.hash) || "home";
+  if (k === "admin" && !(typeof ADM !== "undefined" && ADM.ok())) { history.replaceState(null, "", "#home"); return "home"; }   // 隠し操作をしていなければホームへ
+  return k;
 };
 function setMode(m, fromHash){
   if (mode === "mahjong" && m !== "mahjong" && typeof VOICE !== "undefined") VOICE.stop();
@@ -4727,6 +4877,315 @@ $("dlg").addEventListener("keydown", e => {
 ["ki","team","sort","genSort"].forEach(id => $(id).addEventListener("input", render));
 $("q").addEventListener("input", () => mode === "home" ? setMode("cards") : render());
 initMJ();
+
+/* ===== 管理者ページ（暫定）：隠し操作で入る、データ確認とテスト用の道具 ===== */
+const ADM = (() => {
+  const KEY = "mz_admin";
+  const ok = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return unlockedMem; } };
+  let unlockedMem = false;
+  function unlock(){
+    unlockedMem = true; try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    toast("管理者モードに入りました");
+    setMode("admin");
+  }
+  function lock(){
+    unlockedMem = false; try { sessionStorage.removeItem(KEY); } catch (e) {}
+    toast("管理者モードを終了しました");
+    setMode("home");
+  }
+  function toast(msg){
+    let t = $("admToast");
+    if (!t) { t = document.createElement("div"); t.id = "admToast"; t.className = "adm-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove("on"), 2200);
+  }
+
+  /* --- 入口：No.27のプロフィール画面で画像を27回連打 → パスワード ---
+     パスワードはそのまま書かず、SHA-256（使えない環境では簡易ハッシュ）で照合する */
+  const PW_SHA256 = "98c17a2d3502781d7c9d0455fee717bf2a870f7c46b7a35fcf360e2ae28cdce0", PW_FNV = 0x8cfc1596;
+  const ENTRY_NO = 27, ENTRY_TAPS = 27, TAP_GAP = 1500;   // 連打の間が1.5秒あくと数え直し
+  let taps = 0, lastTap = 0, misses = 0, lockUntil = 0;
+  $("dImg").closest(".pf-visual").addEventListener("click", () => {
+    const c = view[cur]; if (!c || c.no !== ENTRY_NO) { taps = 0; return; }
+    const now = Date.now(); taps = now - lastTap > TAP_GAP ? 1 : taps + 1; lastTap = now;
+    if (taps >= ENTRY_TAPS) { taps = 0; if (ok()) { $("dlg").close(); setMode("admin"); } else askPw(); }
+  });
+  async function hashOk(pw){
+    try {
+      if (crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("") === PW_SHA256;
+      }
+    } catch (e) {}
+    let h = 0x811c9dc5; for (const b of new TextEncoder().encode(pw)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+    return h === PW_FNV;
+  }
+  function askPw(){
+    const d = $("admPw");
+    $("admPwIn").value = ""; $("admPwMsg").textContent = "";
+    if (!d.open) d.showModal();
+    $("admPwIn").focus();
+  }
+  $("admPwForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (Date.now() < lockUntil) { $("admPwMsg").textContent = "しばらく待ってからもう一度入力してください。"; return; }
+    if (await hashOk($("admPwIn").value.trim())) {
+      misses = 0; $("admPw").close(); if ($("dlg").open) $("dlg").close();
+      unlock();
+    } else {
+      misses++; $("admPwIn").value = "";
+      if (misses >= 5) { misses = 0; lockUntil = Date.now() + 30000; $("admPwMsg").textContent = "5回まちがえたので、30秒待ってください。"; }
+      else $("admPwMsg").textContent = "パスワードが違います。";
+      $("admPwBox").classList.remove("shake"); void $("admPwBox").offsetWidth; $("admPwBox").classList.add("shake");
+    }
+  });
+  $("admPwCancel").onclick = () => $("admPw").close();
+
+  /* --- データの点検 --- */
+  function checks(){
+    const out = [];
+    const add = (level, title, items) => { if (items.length) out.push({ level, title, items }); };
+    const byNo = {}; chars.forEach(c => (byNo[c.no] = byNo[c.no] || []).push(c));
+    add("err", "番号が重なっているメンバー", Object.entries(byNo).filter(([, v]) => v.length > 1).map(([n, v]) => `No.${n}：${v.map(c => c.name).join("、")}`));
+    add("err", "誕生日が読み取れないメンバー", chars.filter(c => !c.month || !c.day || !c.year).map(c => `No.${c.no} ${c.name}`));
+    add("warn", "読み（ふりがな）が空のメンバー", chars.filter(c => !String(c.yomi || "").trim()).map(c => `No.${c.no} ${c.name}`));
+    add("warn", "所属名が所属データ表にないメンバー", chars.filter(c => c.team && !c.teamGroup).map(c => `No.${c.no} ${c.name}（${c.team}）`));
+    const gl = [];
+    gens.forEach(g => {
+      if (g.leaderName && !g.leader) gl.push(`${g.ki}期生のリーダー「${g.leaderName}」`);
+      g.subList.filter(x => !x.c).forEach(x => gl.push(`${g.ki}期生のサブリーダー「${x.name}」`));
+    });
+    teamGroups.forEach(g => {
+      if (g.leaderName && !g.leader) gl.push(`所属「${g.name || g.key}」のリーダー「${g.leaderName}」`);
+      g.subList.filter(x => !x.c).forEach(x => gl.push(`所属「${g.name || g.key}」のサブリーダー「${x.name}」`));
+    });
+    add("warn", "リーダー・サブリーダーの名前がメンバー表に見つからない", gl);
+    add("warn", "手書きプロフの行でキャラに結びつかなかったもの", hwUnmatched.map(h => `${h.no ? "番号 " + h.no : ""}${h.name ? " 名前「" + h.name + "」" : ""}`.trim() || "番号・名前が空の行"));
+    add("info", "画像が設定されていないメンバー", chars.filter(c => !c.image).map(c => `No.${c.no} ${c.name}`));
+    add("info", "メンバーがいない期", gens.filter(g => !g.count).map(g => `${g.ki}期生`));
+    add("info", "日付のないニュース", news.filter(n => !n.date).map(n => n.title || "(題名なし)"));
+    return out;
+  }
+  // 画像のURLを1件ずつ読み込んで、表示できないものを探す
+  async function checkImages(){
+    const box = $("admImg"), list = chars.filter(c => c.image);
+    if (!list.length) { box.innerHTML = `<p class="adm-ok">画像が設定されているメンバーはいません。</p>`; return; }
+    const bad = []; let done = 0;
+    const one = c => new Promise(res => {
+      const im = new Image(); const t = setTimeout(() => { bad.push([c, "時間切れ"]); res(); }, 12000);
+      im.onload = () => { clearTimeout(t); res(); }; im.onerror = () => { clearTimeout(t); bad.push([c, "読み込めない"]); res(); };
+      im.src = c.image;
+    });
+    for (let i = 0; i < list.length; i += 8) {
+      await Promise.all(list.slice(i, i + 8).map(one)); done = Math.min(list.length, i + 8);
+      box.innerHTML = `<p class="adm-note">確認中… ${done} / ${list.length}</p>`;
+    }
+    box.innerHTML = bad.length
+      ? `<p class="adm-warn">${bad.length}件の画像を表示できませんでした。</p><ul class="adm-list">${bad.map(([c, why]) => `<li>No.${c.no} ${esc(c.name)}（${why}）<br><small>${esc(c.image)}</small></li>`).join("")}</ul>`
+      : `<p class="adm-ok">${list.length}件すべての画像を表示できました。</p>`;
+  }
+
+  /* --- 書き出し --- */
+  function download(name, text, type){
+    const b = new Blob([text], { type }), u = URL.createObjectURL(b), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000);
+  }
+  const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; };
+  const csvCell = v => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  function exportCsv(){
+    const head = ["番号", "名前", "読み", "ローマ字", "期", "所属", "誕生日", "年齢", "身長", "体重", "IQ", ...STAT_NAMES, "合計", "画像"];
+    const rows = chars.slice().sort((a, b) => a.no - b.no).map(c => [c.no, c.name, c.yomi, romaOf(c), c.ki, c.team || "", c.year ? `${c.year}/${c.month}/${c.day}` : "", c.age, c.height, c.weight, c.iq, ...c.stats, c.total, c.image || ""]);
+    download(`松電キャラクターズ_メンバー_${stamp()}.csv`, "\uFEFF" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv");
+  }
+
+  /* --- 麻雀シミュレーター（CPUだけで自動対局して役の出やすさを数える） --- */
+  const SIM_MODES = [
+    ["n4", "通常 4人", { n: 4 }], ["n3", "通常 3人", { n: 3 }],
+    ["y2", "一九字牌のみ 2人", { n: 2, yaochu: true }], ["y3", "一九字牌のみ 3人", { n: 3, yaochu: true }],
+    ["b2", "一九字牌のみ 2人（調整版）", { n: 2, yaochu: true, balance: true }], ["b3", "一九字牌のみ 3人（調整版）", { n: 3, yaochu: true, balance: true }],
+    ["s3", "索子のみ 3人", { n: 3, souzu: true }]
+  ];
+  const sim = { running: false, stop: false, result: null };
+  async function runSim(){
+    if (sim.running) { sim.stop = true; return; }
+    if (MJ.G && !MJ.G.over) { toast("対局中の麻雀があります。終わってから実行してください"); return; }
+    const m = SIM_MODES.find(x => x[0] === $("admSimMode").value), games = +$("admSimN").value, length = $("admSimLen").value;
+    const st = { label: m[1], length, games: 0, hands: 0, wins: 0, ron: 0, tsumo: 0, draws: 0, pts: 0, yaku: {}, lim: {}, err: 0 };
+    sim.running = true; sim.stop = false; $("admSimGo").textContent = "止める"; $("admSimOut").innerHTML = "";
+    const t0 = Date.now();
+    for (let g = 0; g < games && !sim.stop; g++) {
+      await new Promise(resolve => {
+        const players = Array.from({ length: m[2].n }, (_, i) => ({ name: "CPU" + (i + 1), human: false, level: 1 + Math.floor(Math.random() * 5) }));
+        const hooks = {
+          sleep: () => Promise.resolve(), render(){}, announce(){}, handStart(){}, sound(){}, human(){ throw new Error("human"); },
+          handResult(res){
+            st.hands++;
+            if (res.info) {
+              st.wins++; st[res.type === "tsumo" ? "tsumo" : "ron"]++;
+              const i = res.info, L = i.label || "満貫未満"; st.lim[L] = (st.lim[L] || 0) + 1;
+              new Set(i.yaku.map(y => y[0])).forEach(y => st.yaku[y] = (st.yaku[y] || 0) + 1);
+              st.pts += res.handPoints || 0;
+            } else st.draws++;
+            return Promise.resolve();
+          },
+          gameOver(){ st.games++; resolve(); }, error(){ st.err++; resolve(); }
+        };
+        MJ.newGame({ players, length, ...m[2] }, hooks); MJ.run();
+      });
+      $("admSimBar").style.setProperty("--p", ((g + 1) / games * 100).toFixed(1) + "%");
+      $("admSimMsg").textContent = `${g + 1} / ${games} 対局（${((Date.now() - t0) / 1000).toFixed(1)}秒）`;
+      await new Promise(r => setTimeout(r, 0));   // 画面を固まらせない
+    }
+    if (MJ.G) MJ.G.over = true;
+    sim.running = false; $("admSimGo").textContent = "実行する";
+    sim.result = st; showSim(st);
+  }
+  const pct = (v, w) => w ? (v / w * 100).toFixed(1) + "%" : "-";
+  function showSim(st){
+    const w = st.wins, yk = Object.entries(st.yaku).sort((a, b) => b[1] - a[1]);
+    const LIM = ["満貫未満", "満貫", "跳満", "倍満", "三倍満", "数え役満", "役満", "2倍役満", "3倍役満"].filter(k => st.lim[k]);
+    $("admSimOut").innerHTML = `
+      <p class="adm-note">${esc(st.label)}・${st.length === "south" ? "半荘戦" : "東風戦"}を${st.games}回。局数 ${st.hands}、和了 ${w}（ロン ${st.ron}・ツモ ${st.tsumo}）、流局 ${st.draws}、平均打点 ${w ? Math.round(st.pts / w).toLocaleString() : "-"}点${st.err ? `、エラー ${st.err}件` : ""}</p>
+      <div class="adm-lim">${LIM.map(k => `<span><b>${pct(st.lim[k], w)}</b>${k}</span>`).join("")}</div>
+      <div class="adm-tbl-wrap"><table class="adm-tbl"><thead><tr><th>順位</th><th>役</th><th>回数</th><th>和了に占める割合</th></tr></thead>
+      <tbody>${yk.map(([y, v], i) => `<tr><td>${i + 1}</td><td>${esc(y)}</td><td>${v}</td><td><span class="adm-bar" style="--p:${(v / w * 100).toFixed(1)}%"></span>${pct(v, w)}</td></tr>`).join("")}</tbody></table></div>
+      <button class="btn-ghost" type="button" id="admSimCopy">表をコピー（スプレッドシートに貼れる形）</button>`;
+    $("admSimCopy").onclick = async () => {
+      const tsv = [["役", "回数", "割合"], ...yk.map(([y, v]) => [y, v, (v / w * 100).toFixed(1) + "%"])].map(r => r.join("\t")).join("\n");
+      try { await navigator.clipboard.writeText(tsv); toast("表をコピーしました"); } catch (e) { toast("コピーできませんでした"); }
+    };
+  }
+
+  /* --- 画像の位置補正（見ながら数値を決めて、メンバー表のZ列に手で書く） --- */
+  let cropNo = null;
+  const FRAMES = [["プロフィール（パソコン）", 348 / 675, 120], ["プロフィール（スマホ）", 390 / 560, 150], ["メンバーカード", 5 / 6, 150], ["トレカ", 654 / 480, 200], ["アイコン", 1, 80]];
+  const cropText = v => `${Math.round(v.x)},${Math.round(v.y)},${Math.round(v.z)}`;
+  function cropEditor(){
+    const list = chars.filter(c => c.image).sort((a, b) => a.no - b.no);
+    if (!list.length) return `<p class="adm-note">画像が設定されているメンバーがいません。</p>`;
+    if (!list.some(c => c.no === cropNo)) cropNo = list[0].no;
+    return `
+      <div class="adm-form">
+        <label class="adm-grow">メンバー<select id="admCropWho">${list.map(c => `<option value="${c.no}"${c.no === cropNo ? " selected" : ""}>No.${c.no} ${esc(c.name)}${c.crop ? "（補正あり）" : ""}</option>`).join("")}</select></label>
+      </div>
+      <div class="adm-crop">
+        <div class="adm-frames" id="admFrames"></div>
+        <div class="adm-sliders">
+          <label>横の位置 <output id="admCxV"></output><input type="range" id="admCx" min="0" max="100" step="1"><small>0＝左端・50＝中央・100＝右端</small></label>
+          <label>縦の位置 <output id="admCyV"></output><input type="range" id="admCy" min="0" max="100" step="1"><small>0＝上端・100＝下端</small></label>
+          <label>拡大 <output id="admCzV"></output><input type="range" id="admCz" min="50" max="300" step="1"><small>100＝そのまま。100より小さいと縮小（すき間ができます）</small></label>
+          <div class="adm-out">
+            <span>Z列に書く値</span><code id="admCropVal"></code>
+            <button class="btn-primary" type="button" id="admCropCopy">値をコピー</button>
+          </div>
+          <p class="adm-note" id="admCropWhere"></p>
+          <div class="adm-actions">
+            <button class="btn-ghost" type="button" id="admCropReset">シートの値に戻す</button>
+            <button class="btn-ghost" type="button" id="admCropClear">補正なし（50,0,100）</button>
+            <button class="btn-ghost" type="button" id="admCropProf">プロフィールで確かめる</button>
+          </div>
+          <p class="adm-note">動かした結果はこのページを開いている間だけサイト全体に反映されます（再読み込みするとシートの値に戻ります）。決まったら、値をメンバー表のZ列に書き込んでください。</p>
+        </div>
+      </div>`;
+  }
+  function bindCrop(){
+    if (!$("admCropWho")) return;
+    const who = () => chars.find(c => c.no === cropNo);
+    const cur3 = () => who().cropV || { x: 50, y: 0, z: 100 };
+    const paint = () => {
+      const c = who(), v = cur3();
+      $("admCx").value = v.x; $("admCy").value = v.y; $("admCz").value = v.z;
+      $("admCxV").textContent = Math.round(v.x); $("admCyV").textContent = Math.round(v.y); $("admCzV").textContent = Math.round(v.z) + "%";
+      $("admCropVal").textContent = cropText(v);
+      $("admCropWhere").innerHTML = `メンバー表の <b>No.${c.no}（${esc(c.name)}）</b> の行・<b>Z列</b>に書いてください。いまのシートの値：${c.crop ? `<code>${esc(c.crop)}</code>` : "空欄"}`;
+      const st = ` style="object-position:${v.x}% ${v.y}%;transform:scale(${v.z / 100});transform-origin:${v.x}% ${v.y}%"`;
+      $("admFrames").innerHTML = FRAMES.map(([name, ratio, w]) => `<figure><div class="adm-frame" style="width:${w}px;aspect-ratio:${ratio}"><img src="${esc(c.image)}" alt=""${st}></div><figcaption>${name}</figcaption></figure>`).join("");
+    };
+    const set = () => { const c = who(); c.cropV = { x: +$("admCx").value, y: +$("admCy").value, z: +$("admCz").value }; paint(); };
+    ["admCx", "admCy", "admCz"].forEach(id => $(id).addEventListener("input", set));
+    $("admCropWho").onchange = () => { cropNo = +$("admCropWho").value; paint(); };
+    $("admCropReset").onclick = () => { const c = who(); c.cropV = parseCrop(c.crop); paint(); };
+    $("admCropClear").onclick = () => { const c = who(); c.cropV = null; paint(); };
+    $("admCropCopy").onclick = async () => { try { await navigator.clipboard.writeText($("admCropVal").textContent); toast("コピーしました：" + $("admCropVal").textContent); } catch (e) { toast("コピーできませんでした"); } };
+    $("admCropProf").onclick = () => { const c = who(); view = chars.slice().sort((a, b) => a.no - b.no); if (!$("dlg").open) $("dlg").showModal(); show(view.indexOf(c)); };
+    paint();
+  }
+
+  /* --- 画面 --- */
+  function render(){
+    const box = $("adminPage");
+    if (!ok()) { box.innerHTML = ""; return; }
+    const imgN = chars.filter(c => c.image).length;
+    const res = checks();
+    const LV = { err: ["要修正", "err"], warn: ["確認", "warn"], info: ["参考", "info"] };
+    box.innerHTML = `
+      <div class="adm-head">
+        <div><p class="adm-kicker">ADMIN · 暫定版</p><h2>管理者モード中</h2>
+        <p class="adm-note">この入口はページ上の隠し操作で開くだけの簡単なしくみで、パスワードのような守りではありません。ここに出るのは公開中のデータだけです。</p></div>
+        <button class="btn-ghost" type="button" id="admLock">管理者モードを終了</button>
+      </div>
+
+      <section class="adm-card">
+        <h3>データの状態</h3>
+        <dl class="adm-stats">
+          <div><dt>メンバー</dt><dd>${chars.length}</dd></div><div><dt>期</dt><dd>${gens.length}</dd></div>
+          <div><dt>所属</dt><dd>${teamGroups.length}</dd></div><div><dt>ニュース</dt><dd>${news.length}</dd></div>
+          <div><dt>手書きプロフ</dt><dd>${chars.filter(c => c.hw).length}</dd></div><div><dt>画像あり</dt><dd>${imgN}<small> / ${chars.length}</small></dd></div>
+        </dl>
+        <p class="adm-note">${lastLoad ? `読み込み：${lastLoad.at.toLocaleString("ja-JP")}（${lastLoad.ms}ミリ秒${lastLoad.fresh ? "・キャッシュなしで取得" : ""}）` : "まだ読み込んでいません。"}${lastData && lastData.updated ? `／シートから読み取った時刻：${new Date(lastData.updated).toLocaleString("ja-JP")}` : ""}</p>
+        <div class="adm-actions">
+          <button class="btn-primary" type="button" id="admReload">最新データを取り直す</button>
+          <button class="btn-ghost" type="button" id="admJson">データをJSONで保存</button>
+          <button class="btn-ghost" type="button" id="admCsv">メンバー一覧をCSVで保存</button>
+        </div>
+        <p class="adm-note">「最新データを取り直す」はApps Scriptのキャッシュ（60秒）を使わずにシートを読み直します（新しい Code.gs が必要です）。</p>
+      </section>
+
+      <section class="adm-card">
+        <h3>データの点検</h3>
+        ${res.length ? res.map(r => `<details class="adm-check ${LV[r.level][1]}"${r.level === "err" ? " open" : ""}><summary><span class="adm-tag">${LV[r.level][0]}</span>${esc(r.title)}<b>${r.items.length}件</b></summary><ul class="adm-list">${r.items.slice(0, 200).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("") : `<p class="adm-ok">気になるところは見つかりませんでした。</p>`}
+        <div class="adm-actions"><button class="btn-ghost" type="button" id="admImgGo">画像がすべて表示できるか確かめる</button></div>
+        <div id="admImg"></div>
+      </section>
+
+      <section class="adm-card">
+        <h3>画像の位置補正</h3>
+        <p class="adm-note">画像が見切れるメンバーの位置を、いろいろな枠で見ながら合わせます。出てきた値をメンバー表のZ列に手で書き込むと反映されます（Code.gs の再デプロイが必要です）。</p>
+        ${cropEditor()}
+      </section>
+
+      <section class="adm-card">
+        <h3>麻雀シミュレーター</h3>
+        <p class="adm-note">CPUだけで自動対局して、役の出やすさと打点を数えます（CPUの強さ★1〜★5はランダム）。ルール調整の確認用です。</p>
+        <div class="adm-form">
+          <label>モード<select id="admSimMode">${SIM_MODES.map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label>
+          <label>長さ<select id="admSimLen"><option value="east">東風戦</option><option value="south" selected>半荘戦</option></select></label>
+          <label>回数<select id="admSimN"><option>10</option><option selected>30</option><option>100</option><option>300</option></select></label>
+          <button class="btn-primary" type="button" id="admSimGo">${sim.running ? "止める" : "実行する"}</button>
+        </div>
+        <div class="adm-prog"><span id="admSimBar"></span></div>
+        <p class="adm-note" id="admSimMsg" role="status"></p>
+        <div id="admSimOut"></div>
+      </section>
+
+      <section class="adm-card">
+        <h3>ページの確認</h3>
+        <div class="adm-actions">${[["home", "ホーム"], ["cards", "メンバー"], ["rank", "ランキング"], ["gen", "期"], ["team", "所属"], ["bday", "誕生日"], ["news", "ニュース"], ["games", "ゲーム"]].map(([m, t]) => `<button class="btn-ghost" type="button" data-adm-go="${m}">${t}</button>`).join("")}</div>
+        <p class="adm-note">管理者モードはこのタブを閉じるまで続きます。入るとき：No.27のプロフィール画面で画像を27回続けてタップ（間が1.5秒あくと数え直し）→ パスワード。</p>
+      </section>`;
+    $("admLock").onclick = lock;
+    $("admReload").onclick = async () => { $("admReload").disabled = true; await load(true); render(); toast("最新データを読み込みました"); };
+    $("admJson").onclick = () => lastData ? download(`松電キャラクターズ_データ_${stamp()}.json`, JSON.stringify(lastData, null, 2), "application/json") : toast("まだデータがありません");
+    $("admCsv").onclick = exportCsv;
+    $("admImgGo").onclick = e => { e.target.disabled = true; checkImages().finally(() => e.target.disabled = false); };
+    $("admSimGo").onclick = runSim;
+    box.querySelectorAll("[data-adm-go]").forEach(b => b.onclick = () => setMode(b.dataset.admGo));
+    if (sim.result && !sim.running) showSim(sim.result);
+    bindCrop();
+  }
+  return { ok, render, lock };
+})();
+
 TC.init();
 HW.init();
 PS.init();
